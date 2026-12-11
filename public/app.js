@@ -10,19 +10,19 @@ const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const R = [
   { id: "fin-and-fino", name: "Fin & Fino", cuisine: "Seafood house", addr: "135 Levine Ave of the Arts",
     hours: "Lunch Mon–Thu from 11:30 AM", days: [1,2,3,4], daysNote: "Fin & Fino serves lunch Monday to Thursday.",
-    menu: [["Furikake Fries","$12"],["Tuna & Salmon Poke","$20"],["PEI Mussels, saffron broth","$22"],["Buffalo Calamari","$18"],["Crab Casarecce","$24"],["Oysters Rockefeller (6)","$28"]] },
+    menu: ["Furikake Fries","Tuna & Salmon Poke","PEI Mussels, saffron broth","Buffalo Calamari","Crab Casarecce","Oysters Rockefeller (6)"] },
   { id: "roosters", name: "Rooster's", cuisine: "Wood-fired", addr: "Uptown, near the Spectrum Center",
     hours: "Open daily from 11 AM", days: [0,1,2,3,4,5,6], daysNote: "",
-    menu: [["Little Gem Caesar","$16"],["Noble's Tomato Bisque","$9 / $13"],["Wood-fired Chicken Pizza","$26"],["Pasture-Raised Burger","$24"],["Wood-Fired Chicken (half)","$27"],["Mac & Cheese","$15"]] },
+    menu: ["Little Gem Caesar","Noble's Tomato Bisque","Wood-fired Chicken Pizza","Pasture-Raised Burger","Wood-Fired Chicken (half)","Mac & Cheese"] },
   { id: "coquette", name: "Coquette", cuisine: "French buvette", addr: "101 S Tryon St",
     hours: "Weekday lunch 11 AM–3 PM", days: [1,2,3,4,5], daysNote: "Coquette serves lunch Monday to Friday.",
-    menu: [["Le Menu du Midi, three courses","$36"],["Goat cheese salad · soup · petit plateau",""],["Steak haché au poivre, frites",""],["Poulet du marché · ratatouille",""],["Almond financier · glace",""],["Oysters on the half shell (6)","$24"]] },
+    menu: ["Three-course lunch prix fixe","Goat cheese salad · soup · petit plateau","Steak haché au poivre, frites","Poulet du marché · ratatouille","Almond financier · glace","Oysters on the half shell (6)"] },
   { id: "luce", name: "Luce", cuisine: "Italian", addr: "Truist Center Plaza",
     hours: "Weekday lunch", days: [1,2,3,4,5], daysNote: "Luce serves lunch Monday to Friday.",
-    menu: [["Spaghetti alla Carbonara","$19.95"],["Lasagna Emiliana","$21.95"],["Agnolotti Piemontese","$22.95"],["Burrata con Prosciutto","$19.95"],["Gnocchi alla Sorrentina","$19.95"],["Pollo alla Parmigiana","$21.95"]] },
+    menu: ["Spaghetti alla Carbonara","Lasagna Emiliana","Agnolotti Piemontese","Burrata con Prosciutto","Gnocchi alla Sorrentina","Pollo alla Parmigiana"] },
   { id: "moa", name: "MOA", cuisine: "Korean BBQ", addr: "128 S Tryon St",
     hours: "Lunch Tue–Sat from 11–11:30 AM · Sun from 11:30 · closed Mon", days: [0,2,3,4,5,6], daysNote: "MOA is closed on Mondays.",
-    menu: [["Mandoo, veggie dumplings","$9"],["Tteokbokki Rose, with shrimp","$13"],["Dakkangjeong, sweet-spicy chicken","$11"],["Crispy Cauliflower","$12"],["Japchae glass noodles","$12"],["Beef Bulgogi","$32"]] },
+    menu: ["Mandoo, veggie dumplings","Tteokbokki Rose, with shrimp","Dakkangjeong, sweet-spicy chicken","Crispy Cauliflower","Japchae glass noodles","Beef Bulgogi"] },
 ];
 const byId = Object.fromEntries(R.map((r) => [r.id, r]));
 
@@ -42,7 +42,7 @@ function crest(r) {
 }
 
 /* ---------- state + nav ---------- */
-const state = { restaurant: null, date: null, time: null, rating: 5, ratingLabel: "", dodges: 0 };
+const state = { restaurant: null, date: null, time: null, invite: null, desk: null, dodges: 0 };
 function show(id) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
   scrollTo(0, 0);
@@ -120,7 +120,7 @@ function menuHTML(r) {
   const egg = r.id === "fin-and-fino"
     ? '<div class="callout"><span class="em">🙄</span><div><b>REALLY? Fin again?!</b><small>Totally allowed. Just had to say it.</small></div></div>' : "";
   return egg + '<div class="mhead"><span class="crest">' + crest(r) + '</span><div><p class="mname">' + esc(r.name) + '</p><p class="msub">' + esc(r.cuisine) + " · " + esc(r.addr) + "</p></div></div>" +
-    '<ul class="menu">' + r.menu.map(([n, p]) => "<li><span>" + esc(n) + '</span><span class="price">' + esc(p) + "</span></li>").join("") + "</ul>" +
+    '<ul class="menu">' + r.menu.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>" +
     '<p class="mfoot">' + esc(r.hours) + ". Menu highlights; seasonal and subject to change.</p>";
 }
 function showPop(tile) {
@@ -212,25 +212,40 @@ function updateWhen() {
 }
 $("#go-when").addEventListener("click", () => show("s-survey"));
 
-/* ---------- Screen 5: survey ---------- */
-const LABELS = ["Totally normal","Honestly sweet","Sweet, a bit much","A little extra","Charmingly extra","Cute but unhinged","Properly dramatic","Completely unhinged","Theatre kid energy","10/10 romance"];
-const slider = $("#ridiculous");
-const PRESETS = [[2,"Honestly sweet 🥹"],[4,"A little extra 😅"],[8,"Completely unhinged 🤪"],[10,"10/10 romance 💌"]];
-$("#presets").innerHTML = PRESETS.map(([v, l]) => '<button type="button" class="chip" data-v="' + v + '">' + l + "</button>").join("");
-function setRating(v) {
-  state.rating = v; state.ratingLabel = LABELS[v - 1];
-  $("#meter-num").textContent = v; $("#meter-label").textContent = LABELS[v - 1];
-  slider.value = v; slider.style.setProperty("--pct", ((v - 1) / 9 * 100) + "%");
-  $$(".chip").forEach((c) => c.classList.toggle("sel", Number(c.dataset.v) === v));
+/* ---------- Screens 5 & 5b: 1-5 option cards ---------- */
+const INVITE_OPTS = [
+  "Totally normal, honestly sweet 🥹",
+  "A little extra, I'll allow it 🙂",
+  "Okay, who builds a website for lunch? 😅",
+  "Unreasonably extra (and kinda impressive) 🤣",
+  "Completely unhinged. 10/10 romance. 🤪",
+];
+const DESK_OPTS = [
+  "Poker face the entire time 😐",
+  "Tiny smirk, nobody noticed 😏",
+  "Definitely smiling at my phone 😊",
+  "Trying very hard not to laugh out loud 🤭",
+  "Full-on giggling, coworkers are concerned 😭",
+];
+const split = (t) => { const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)$/u); return m ? [m[1].trim(), m[2]] : [t, ""]; };
+function buildOptions(boxId, opts, key, after) {
+  const box = $(boxId);
+  box.innerHTML = opts.map((t, i) => { const [d, e] = split(t); return '<button type="button" class="opt" role="radio" aria-checked="false" data-v="' + (i + 1) + '"><span class="opt-n">' + (i + 1) + '</span><span class="opt-txt">' + esc(d) + '</span><span class="opt-e" aria-hidden="true">' + e + "</span></button>"; }).join("");
+  $$(".opt", box).forEach((b) => b.addEventListener("click", () => {
+    state[key] = Number(b.dataset.v);
+    $$(".opt", box).forEach((x) => { x.classList.toggle("sel", x === b); x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+    after();
+  }));
 }
-slider.addEventListener("input", () => setRating(Number(slider.value)));
-$$(".chip").forEach((c) => c.addEventListener("click", () => setRating(Number(c.dataset.v))));
-setRating(5);
+buildOptions("#opts-invite", INVITE_OPTS, "invite", () => { $("#go-survey").disabled = false; $("#bar-survey-text").textContent = state.invite + " / 5"; });
+buildOptions("#opts-desk", DESK_OPTS, "desk", () => { $("#go-submit").disabled = false; $("#bar-desk-text").textContent = state.desk + " / 5"; });
+$("#go-survey").addEventListener("click", () => show("s-desk"));
 
 /* ---------- Screen 6: send + confirmation ---------- */
 async function submit() {
+  if (!state.desk) return;
   const r = byId[state.restaurant];
-  const payload = { restaurant: state.restaurant, date: state.date, time: state.time, ridiculous: state.rating, ridiculousLabel: state.ratingLabel, note: $("#note").value.trim(), noDodges: state.dodges };
+  const payload = { restaurant: state.restaurant, date: state.date, time: state.time, invite: state.invite, inviteLabel: INVITE_OPTS[state.invite - 1], desk: state.desk, deskLabel: DESK_OPTS[state.desk - 1], ridiculous: state.invite, ridiculousLabel: INVITE_OPTS[state.invite - 1], note: $("#note").value.trim(), noDodges: state.dodges };
   const btn = $("#go-submit"); btn.disabled = true; btn.textContent = "Sending… ✨";
   let ok = false;
   try {
@@ -239,7 +254,8 @@ async function submit() {
   } catch (_) { ok = false; }
   btn.disabled = false; btn.textContent = "Lock it in ✨";
   const rows = [["Restaurant", esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(payload.date))], ["Time", esc(payload.time)],
-    ["Ridiculousness", payload.ridiculous + " / 10<small>" + esc(payload.ridiculousLabel) + "</small>"]];
+    ["The invite", payload.invite + " / 5<small>" + esc(payload.inviteLabel) + "</small>"],
+    ["Giggling at her desk", payload.desk + " / 5<small>" + esc(payload.deskLabel) + "</small>"]];
   if (payload.note) rows.push(["Note", "<small style='font-size:15px;color:inherit;font-family:inherit'>" + esc(payload.note) + "</small>"]);
   $("#details").innerHTML = rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("");
   $("#done-badge").textContent = ok ? "Confirmed ✓" : "Not sent yet";

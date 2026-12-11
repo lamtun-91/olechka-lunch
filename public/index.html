@@ -35,7 +35,7 @@
   <!-- 3. RESTAURANTS -->
   <section class="screen" id="s-places" aria-labelledby="places-title">
     <article class="card">
-      <span class="pill-badge">1 of 3</span>
+      <span class="pill-badge">1 of 4</span>
       <h2 id="places-title">Where should we go? 🍽️</h2>
       <p class="lede small"><span class="hover-hint">Hover</span><span class="tap-hint">Tap</span> a spot to peek at the menu. All Uptown Charlotte.</p>
       <div class="tiles" id="tiles"></div>
@@ -50,7 +50,7 @@
   <section class="screen" id="s-when" aria-labelledby="when-title">
     <article class="card">
       <button class="back" data-back="s-places" type="button">‹ Back</button>
-      <span class="pill-badge">2 of 3</span>
+      <span class="pill-badge">2 of 4</span>
       <h2 id="when-title">When works? 📅</h2>
       <p class="lede small" id="when-note"></p>
       <div id="calendar"></div>
@@ -65,26 +65,35 @@
     </div>
   </section>
 
-  <!-- 5. SURVEY -->
+  <!-- 5. SURVEY: INVITE -->
   <section class="screen" id="s-survey" aria-labelledby="survey-title">
     <article class="card">
       <button class="back" data-back="s-when" type="button">‹ Back</button>
-      <span class="pill-badge">3 of 3</span>
-      <h2 id="survey-title">How ridiculous is this? 😂</h2>
+      <span class="pill-badge">3 of 4</span>
+      <h2 id="survey-title">How ridiculous was this invite? 😂</h2>
       <p class="lede small">Be honest—Tung can take it.</p>
-      <div class="meter">
-        <div class="score"><b id="meter-num">5</b><span> / 10</span></div>
-        <div class="verdict" id="meter-label"></div>
-        <input type="range" id="ridiculous" min="1" max="10" step="1" value="5" aria-label="How ridiculous is this, from 1 to 10">
-        <div class="range-ends"><span>Totally normal</span><span>Peak ridiculous</span></div>
-      </div>
-      <div class="presets" id="presets"></div>
+      <div class="options" id="opts-invite" role="radiogroup" aria-labelledby="survey-title"></div>
+    </article>
+    <div class="bar">
+      <span class="bar-text" id="bar-survey-text">Pick one</span>
+      <button class="btn btn-go" id="go-survey" type="button" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- 5b. SURVEY: DESK -->
+  <section class="screen" id="s-desk" aria-labelledby="desk-title">
+    <article class="card">
+      <button class="back" data-back="s-survey" type="button">‹ Back</button>
+      <span class="pill-badge">4 of 4</span>
+      <h2 id="desk-title">And how ridiculous were you giggling at your desk? 🤭</h2>
+      <p class="lede small">Coworkers may be watching.</p>
+      <div class="options" id="opts-desk" role="radiogroup" aria-labelledby="desk-title"></div>
       <label class="label" for="note">Anything to add? <span>Optional</span></label>
       <textarea id="note" maxlength="500" rows="3" placeholder="Say something nice (or not)…"></textarea>
     </article>
     <div class="bar">
-      <span class="bar-text">Last step 🙌</span>
-      <button class="btn btn-go" id="go-submit" type="button">Lock it in ✨</button>
+      <span class="bar-text" id="bar-desk-text">Last step 🙌</span>
+      <button class="btn btn-go" id="go-submit" type="button" disabled>Lock it in ✨</button>
     </div>
   </section>
 

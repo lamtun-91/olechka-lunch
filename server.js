@@ -39,8 +39,10 @@ function validate(b) {
   if (!RESTAURANTS[b.restaurant]) return "Unknown restaurant";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || "") || b.date < FIRST_DAY || b.date > LAST_DAY) return "Date out of range";
   if (!TIMES.includes(b.time)) return "Unknown time";
-  const r = Number(b.ridiculous);
-  if (!Number.isInteger(r) || r < 1 || r > 10) return "Rating must be 1-10";
+  for (const k of ["invite", "desk"]) {
+    const v = Number(b[k]);
+    if (!Number.isInteger(v) || v < 1 || v > 5) return k + " rating must be 1-5";
+  }
   if (b.note != null && (typeof b.note !== "string" || b.note.length > 500)) return "Note too long";
   return null;
 }
@@ -59,7 +61,8 @@ function buildMessage(s) {
     "",
     `Where:  ${s.restaurantName}`,
     `When:   ${prettyDate(s.date)} at ${s.time}`,
-    `How ridiculous she thinks this invitation is: ${s.ridiculous}/10 (${s.ridiculousLabel || ""})`,
+    `How ridiculous the invite was: ${s.invite}/5 (${s.inviteLabel || ""}`,
+    `How ridiculous she was giggling at her desk: ${s.desk}/5 (${s.deskLabel || ""}`,
     `Note:   ${s.note || "(none)"}`,
     s.noDodges != null ? `The "No" button dodged her ${s.noDodges} times.` : "",
     s.finAgain ? "She was warned: REALLY? Fin again?!" : "",
@@ -127,8 +130,10 @@ app.post("/api/submit", async (req, res) => {
     restaurantName: RESTAURANTS[b.restaurant],
     date: b.date,
     time: b.time,
-    ridiculous: Number(b.ridiculous),
-    ridiculousLabel: String(b.ridiculousLabel || "").slice(0, 60),
+    invite: Number(b.invite),
+    inviteLabel: String(b.inviteLabel || "").slice(0, 80),
+    desk: Number(b.desk),
+    deskLabel: String(b.deskLabel || "").slice(0, 80),
     note: (b.note || "").trim().slice(0, 500),
     noDodges: Number.isInteger(b.noDodges) ? b.noDodges : null,
     finAgain: b.restaurant === "fin-and-fino",
