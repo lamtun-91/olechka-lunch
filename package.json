@@ -2,7 +2,7 @@
   "name": "olechka-lunch",
   "version": "1.0.0",
   "private": true,
-  "description": "Top-secret KGB lunch directive for Олечка",
+  "description": "A lunch invitation for Олечка",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

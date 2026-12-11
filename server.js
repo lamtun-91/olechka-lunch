@@ -53,19 +53,19 @@ function prettyDate(iso) {
 }
 
 function buildMessage(s) {
-  const subject = `🕵️ Олечка said YES: ${s.restaurantName}, ${prettyDate(s.date)} at ${s.time}`;
+  const subject = `Олечка said yes: ${s.restaurantName}, ${prettyDate(s.date)} at ${s.time}`;
   const text = [
-    "KGB LUNCH DIRECTIVE — DOSSIER RECEIVED",
+    "Lunch is on. Here is her answer:",
     "",
     `Where:  ${s.restaurantName}`,
     `When:   ${prettyDate(s.date)} at ${s.time}`,
-    `How ridiculous she thinks this is: ${s.ridiculous}/10 (${s.ridiculousLabel || ""})`,
+    `How ridiculous she thinks this invitation is: ${s.ridiculous}/10 (${s.ridiculousLabel || ""})`,
     `Note:   ${s.note || "(none)"}`,
-    s.noDodges != null ? `The No button dodged her ${s.noDodges} times.` : "",
+    s.noDodges != null ? `The "No" button dodged her ${s.noDodges} times.` : "",
     s.finAgain ? "She was warned: REALLY? Fin again?!" : "",
     "",
     `Received ${s.receivedAt}`,
-  ].filter((l) => l !== undefined).join("\n");
+  ].join("\n");
   return { subject, text };
 }
 
@@ -91,7 +91,7 @@ async function notify(s) {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" },
-        body: JSON.stringify({ from: process.env.RESEND_FROM || "Lunch Directive <onboarding@resend.dev>", to: [to], subject, text }),
+        body: JSON.stringify({ from: process.env.RESEND_FROM || "Lunch Invite <onboarding@resend.dev>", to: [to], subject, text }),
         signal: AbortSignal.timeout(10000),
       });
       results.push({ via: "resend", ok: r.ok, status: r.status });
@@ -148,4 +148,4 @@ app.post("/api/submit", async (req, res) => {
   res.json({ ok: true, id: submission.id });
 });
 
-app.listen(PORT, () => console.log(`Olechka lunch directive listening on :${PORT}`));
+app.listen(PORT, () => console.log(`Olechka lunch invite listening on :${PORT}`));

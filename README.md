@@ -1,6 +1,6 @@
-# Олечка lunch directive 🕵️💖
+# Lunch invitation for Олечка
 
-Mobile-first, KGB-themed lunch invite. Express serves `public/` and exposes `POST /api/submit`.
+Mobile-first, editorial-style lunch invite. Express serves `public/` and exposes `POST /api/submit`.
 
 ```
 npm install
