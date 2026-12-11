@@ -26,33 +26,19 @@ const R = [
 ];
 const byId = Object.fromEntries(R.map((r) => [r.id, r]));
 
-// Minimal monochrome crests (espresso / slate / cream with champagne-gold hairlines)
+// Clean tinted logo badges: dark-ink monogram + a tiny line icon on a soft tint
 function crest(r) {
-  const G = "#B8965A", I = "#FDFBF7", F = 'font-family="Cormorant Garamond,Georgia,serif"';
-  const frame = (bg, stroke) => '<rect width="100" height="100" fill="' + bg + '"/><rect x="5" y="5" width="90" height="90" fill="none" stroke="' + stroke + '" stroke-width=".9"/>';
+  const T = { "fin-and-fino": ["#E3EEF2", "#10394B"], "roosters": ["#FBE8E1", "#9A3A22"], "coquette": ["#F8E5EC", "#8A2F4D"], "luce": ["#F4EDD6", "#6B5412"], "moa": ["#E6E8EF", "#2A2F3D"] }[r.id];
+  const bg = T[0], ink = T[1];
+  const H = 'font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" fill="' + ink + '" text-anchor="middle"';
   const art = {
-    "fin-and-fino": frame("#1A1816", G) +
-      '<text x="50" y="52" text-anchor="middle" ' + F + ' font-style="italic" font-weight="500" font-size="34" fill="' + G + '">F&amp;F</text>' +
-      '<path d="M22 66q7-6 14 0t14 0 14 0 14 0" fill="none" stroke="' + I + '" stroke-width="1.1" opacity=".75"/>' +
-      '<text x="50" y="84" text-anchor="middle" font-family="Inter,Arial" font-size="5.2" letter-spacing="2.4" fill="' + I + '" opacity=".7">FIN &amp; FINO</text>',
-    "roosters": frame("#3B4147", G) +
-      '<path d="M50 14c3 7 10 9 10 17a10 10 0 0 1-20 0c0-4 3-6 4-10 2 2 3 4 4 5 1-4 1-8 2-12z" fill="none" stroke="' + G + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-      '<text x="50" y="68" text-anchor="middle" ' + F + ' font-weight="600" font-size="38" fill="' + I + '">R</text>' +
-      '<text x="50" y="84" text-anchor="middle" font-family="Inter,Arial" font-size="5.2" letter-spacing="2.4" fill="' + G + '">ROOSTER\u2019S</text>',
-    "coquette": frame("#EFE6D6", G) +
-      '<path d="M50 34c-8-12-24-12-24-3s14 10 24 3zM50 34c8-12 24-12 24-3s-14 10-24 3z" fill="none" stroke="#7A1E2C" stroke-width="1.3" stroke-linejoin="round"/>' +
-      '<circle cx="50" cy="34" r="3" fill="#7A1E2C"/><path d="M48 37l-6 14M52 37l6 14" stroke="#7A1E2C" stroke-width="1.2" stroke-linecap="round"/>' +
-      '<text x="50" y="76" text-anchor="middle" ' + F + ' font-style="italic" font-weight="600" font-size="22" fill="#1A1816">Coquette</text>',
-    "luce": frame("#1A1816", G) +
-      '<circle cx="50" cy="40" r="11" fill="none" stroke="' + G + '" stroke-width="1.3"/>' +
-      '<g stroke="' + G + '" stroke-width="1.1" stroke-linecap="round"><path d="M50 19v6M50 55v6M29 40h6M65 40h6M35 25l4 4M61 51l4 4M65 25l-4 4M39 51l-4 4"/></g>' +
-      '<text x="50" y="82" text-anchor="middle" ' + F + ' font-weight="500" font-size="20" letter-spacing="6" fill="' + I + '">LUCE</text>',
-    "moa": frame("#454B52", G) +
-      '<path d="M71 31A26 26 0 1 0 74 50" fill="none" stroke="' + G + '" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<text x="50" y="57" text-anchor="middle" ' + F + ' font-weight="600" font-size="22" letter-spacing="3" fill="' + I + '">MOA</text>' +
-      '<text x="50" y="86" text-anchor="middle" font-family="Inter,Arial" font-size="5.2" letter-spacing="2.4" fill="' + G + '">KOREAN BBQ</text>',
+    "fin-and-fino": '<path d="M26 30q6-5 12 0t12 0 12 0 12 0" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><text x="50" y="68" ' + H + ' font-size="30" letter-spacing="-1.5">F&amp;F</text>',
+    "roosters": '<path d="M50 20c3 7 9 9 9 16a9 9 0 0 1-18 0c0-4 3-6 4-10 2 2 3 3 4 4 1-3 1-6 1-10z" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round" opacity=".6"/><text x="50" y="76" ' + H + ' font-size="38">R</text>',
+    "coquette": '<path d="M50 30c-7-10-21-10-21-2s12 9 21 2zM50 30c7-10 21-10 21-2s-12 9-21 2z" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round" opacity=".6"/><circle cx="50" cy="30" r="3" fill="' + ink + '" opacity=".6"/><text x="50" y="76" ' + H + ' font-size="38">C</text>',
+    "luce": '<circle cx="50" cy="32" r="8" fill="none" stroke="' + ink + '" stroke-width="2.4" opacity=".6"/><g stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M50 15v5M50 44v5M33 32h5M62 32h5M38 20l3 3M59 41l3 3M62 20l-3 3M41 41l-3 3"/></g><text x="50" y="80" ' + H + ' font-size="30" letter-spacing="1">LUCE</text>',
+    "moa": '<path d="M60 26A12 12 0 1 0 62 36" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><text x="50" y="76" ' + H + ' font-size="28" letter-spacing="1">MOA</text>',
   }[r.id];
-  return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(r.name) + ' crest" xmlns="http://www.w3.org/2000/svg">' + art + "</svg>";
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(r.name) + ' logo" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="' + bg + '"/>' + art + "</svg>";
 }
 
 /* ---------- state + nav ---------- */
@@ -67,11 +53,11 @@ $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.datase
 const arena = $("#arena"), yes = $("#btn-yes"), no = $("#btn-no"), quip = $("#quip");
 const MAX_DODGES = 5;
 const lines = [
-  "Bold of you to assume that was an option.",
-  "Too slow. It saw you coming.",
-  "It's playing hard to get. Unlike you.",
-  "One more try and it files a complaint.",
-  "Fine. It's hiding. Only Yes remains. 🫣",
+  "Nice try 👀",
+  "That button seems broken…",
+  "Still no? Bold choice 🤨",
+  "It's getting nervous…",
+  "Okay, it gave up. Only Yes left 😌",
 ];
 let noPos = { x: 0, y: 0 }, lastDodge = 0, hidden = false;
 const size = (el) => ({ w: el.offsetWidth, h: el.offsetHeight });
@@ -127,14 +113,14 @@ $("#modal-go").addEventListener("click", () => { $("#modal").hidden = true; show
 /* ---------- Screen 3: restaurants + menu peek ---------- */
 const tiles = $("#tiles"), pop = $("#popover"), sheetWrap = $("#sheet-wrap");
 tiles.innerHTML = R.map((r) => '<button type="button" class="tile" data-id="' + r.id + '"><span class="crest">' + crest(r) + "</span>" +
-  '<span class="txt"><span class="name">' + esc(r.name) + '</span><span class="cuisine">' + esc(r.cuisine) + "</span></span>" +
-  '<span class="cue">Menu →</span></button>').join("");
+  '<span class="txt"><span class="name">' + esc(r.name) + '</span><span class="chip-tag">' + esc(r.cuisine) + "</span></span>" +
+  '<span class="cue">Menu ›</span></button>').join("");
 
 function menuHTML(r) {
   const egg = r.id === "fin-and-fino"
-    ? '<div class="callout"><span class="em">🙄</span><div><b>REALLY? Fin again?!</b><small>Allowed. But noted.</small></div></div>' : "";
-  return egg + '<p class="mname">' + esc(r.name) + '</p><p class="msub">' + esc(r.cuisine) + " · " + esc(r.addr) + "</p>" +
-    '<ul class="menu">' + r.menu.map(([n, p]) => "<li><span>" + esc(n) + '</span><span class="lead"></span><span class="price">' + esc(p) + "</span></li>").join("") + "</ul>" +
+    ? '<div class="callout"><span class="em">🙄</span><div><b>REALLY? Fin again?!</b><small>Totally allowed. Just had to say it.</small></div></div>' : "";
+  return egg + '<div class="mhead"><span class="crest">' + crest(r) + '</span><div><p class="mname">' + esc(r.name) + '</p><p class="msub">' + esc(r.cuisine) + " · " + esc(r.addr) + "</p></div></div>" +
+    '<ul class="menu">' + r.menu.map(([n, p]) => "<li><span>" + esc(n) + '</span><span class="price">' + esc(p) + "</span></li>").join("") + "</ul>" +
     '<p class="mfoot">' + esc(r.hours) + ". Menu highlights; seasonal and subject to change.</p>";
 }
 function showPop(tile) {
@@ -152,7 +138,7 @@ function hidePop(tile) { pop.hidden = true; tile && tile.classList.remove("shake
 let sheetFor = null;
 function openSheet(id) {
   sheetFor = id; $("#sheet-body").innerHTML = menuHTML(byId[id]);
-  $("#sheet-pick").textContent = id === "fin-and-fino" ? "Yes, Fin again" : "Choose this restaurant";
+  $("#sheet-pick").textContent = id === "fin-and-fino" ? "Yes, Fin again 🐟" : "Pick this spot";
   sheetWrap.hidden = false;
 }
 const closeSheet = () => { sheetWrap.hidden = true; };
@@ -163,8 +149,8 @@ $("#sheet-pick").addEventListener("click", () => { choose(sheetFor); closeSheet(
 function choose(id) {
   if (state.restaurant !== id) { state.date = null; state.time = null; }
   state.restaurant = id;
-  $$(".tile").forEach((t) => { t.classList.toggle("selected", t.dataset.id === id); $(".cue", t).textContent = t.dataset.id === id ? "Chosen ✓" : "Menu →"; });
-  $("#bar-places-text").textContent = byId[id].name + (id === "fin-and-fino" ? ", again" : "");
+  $$(".tile").forEach((t) => { t.classList.toggle("selected", t.dataset.id === id); $(".cue", t).textContent = t.dataset.id === id ? "Picked ✓" : "Menu ›"; });
+  $("#bar-places-text").textContent = byId[id].name + (id === "fin-and-fino" ? " (again 🙄)" : "");
   $("#go-places").disabled = false;
 }
 $$(".tile").forEach((t) => {
@@ -183,18 +169,18 @@ $("#go-places").addEventListener("click", () => { pop.hidden = true; buildWhen()
 
 /* ---------- Screen 4: calendar ---------- */
 const FIRST = new Date(2026, 11, 14), LAST = new Date(2027, 0, 15);
-const HOLIDAYS = { "2026-12-25": "Xmas", "2027-01-01": "New Yr" };
+const HOLIDAYS = { "2026-12-25": "Xmas", "2027-01-01": "NYD" };
 const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM"];
 const prettyDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); };
 function buildWhen() {
   const r = byId[state.restaurant];
-  $("#when-note").textContent = "Next week through January 15. " + (r.daysNote || r.name + " serves lunch every day.");
+  $("#when-note").textContent = "Dec 14 to Jan 15. " + (r.daysNote || r.name + " serves lunch every day.");
   const cal = $("#calendar"); cal.innerHTML = "";
   const todayIso = iso(new Date());
   for (const [yr, mo] of [[2026, 11], [2027, 0]]) {
     const wrap = document.createElement("div"); wrap.className = "month";
-    wrap.innerHTML = "<h3>" + new Date(yr, mo, 1).toLocaleDateString("en-US", { month: "long" }) + " <small>" + yr + "</small></h3>";
+    wrap.innerHTML = "<h3>" + new Date(yr, mo, 1).toLocaleDateString("en-US", { month: "long" }) + " <span>" + yr + "</span></h3>";
     const grid = document.createElement("div"); grid.className = "cal";
     ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((d, i) => { const e = document.createElement("div"); e.className = "dow" + (i > 4 ? " we" : ""); e.textContent = d; grid.appendChild(e); });
     const firstVisible = new Date(Math.max(new Date(yr, mo, 1), FIRST));
@@ -222,14 +208,14 @@ function buildWhen() {
 function updateWhen() {
   const ok = state.date && state.time;
   $("#go-when").disabled = !ok;
-  $("#bar-when-text").textContent = ok ? prettyDate(state.date).replace(/^\w+, /, "") + ", " + state.time : state.date ? "Now a time" : "Choose a day";
+  $("#bar-when-text").textContent = ok ? prettyDate(state.date).replace(/^\w+, /, "") + ", " + state.time : state.date ? "Now pick a time" : "Pick a day";
 }
 $("#go-when").addEventListener("click", () => show("s-survey"));
 
 /* ---------- Screen 5: survey ---------- */
-const LABELS = ["Perfectly normal","Honestly sweet","Sweet, a bit much","A little extra","Charmingly extra","Cute but unhinged","Properly dramatic","Completely unhinged","Theatre-level","10/10 peak romance"];
+const LABELS = ["Totally normal","Honestly sweet","Sweet, a bit much","A little extra","Charmingly extra","Cute but unhinged","Properly dramatic","Completely unhinged","Theatre kid energy","10/10 romance"];
 const slider = $("#ridiculous");
-const PRESETS = [[2,"Honestly sweet 🥹"],[4,"A little extra"],[8,"Completely unhinged 🤪"],[10,"10/10 peak romance 💌"]];
+const PRESETS = [[2,"Honestly sweet 🥹"],[4,"A little extra 😅"],[8,"Completely unhinged 🤪"],[10,"10/10 romance 💌"]];
 $("#presets").innerHTML = PRESETS.map(([v, l]) => '<button type="button" class="chip" data-v="' + v + '">' + l + "</button>").join("");
 function setRating(v) {
   state.rating = v; state.ratingLabel = LABELS[v - 1];
@@ -245,22 +231,21 @@ setRating(5);
 async function submit() {
   const r = byId[state.restaurant];
   const payload = { restaurant: state.restaurant, date: state.date, time: state.time, ridiculous: state.rating, ridiculousLabel: state.ratingLabel, note: $("#note").value.trim(), noDodges: state.dodges };
-  const btn = $("#go-submit"); btn.disabled = true; btn.textContent = "Sending…";
+  const btn = $("#go-submit"); btn.disabled = true; btn.textContent = "Sending… ✨";
   let ok = false;
   try {
     const res = await fetch("/api/submit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
     ok = res.ok;
   } catch (_) { ok = false; }
-  btn.disabled = false; btn.textContent = "Send my answer";
-  const rows = [["Guest", "Олечка"], ["Venue", esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(payload.date))], ["Time", esc(payload.time)],
-    ["Verdict", payload.ridiculous + " / 10<small>" + esc(payload.ridiculousLabel) + "</small>"]];
-  if (payload.note) rows.push(["Note", "<small style='font-size:15px;color:inherit'>" + esc(payload.note) + "</small>"]);
-  $("#details").innerHTML = rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + (k === "Guest" || k === "Venue" || k === "Verdict" || k === "Note" ? v : v) + "</dd>").join("");
-  $("#done-meta").textContent = ok ? "Reservation confirmed · Nº 1214" : "Not quite sent";
-  $("#done-title").innerHTML = ok ? "It's a <em>date,</em> Олечка." : "Hmm, that <em>didn't</em> send.";
+  btn.disabled = false; btn.textContent = "Lock it in ✨";
+  const rows = [["Restaurant", esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(payload.date))], ["Time", esc(payload.time)],
+    ["Ridiculousness", payload.ridiculous + " / 10<small>" + esc(payload.ridiculousLabel) + "</small>"]];
+  if (payload.note) rows.push(["Note", "<small style='font-size:15px;color:inherit;font-family:inherit'>" + esc(payload.note) + "</small>"]);
+  $("#details").innerHTML = rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("");
+  $("#done-badge").textContent = ok ? "Confirmed ✓" : "Not sent yet";
+  $("#done-title").textContent = ok ? "It's a date, Олечка! 🥂" : "Hmm, that didn't send 😬";
   $("#done-sub").textContent = ok ? "Your answer is on its way to Tung." : "Tap try again, or just text Tung your picks.";
-  $("#done-foot").textContent = ok ? "See you at lunch 🥂" : "";
-  $("#done-seal").style.visibility = ok ? "visible" : "hidden";
+  $("#done-foot").textContent = ok ? "See you at lunch 🥰" : "";
   $("#retry").hidden = ok;
   show("s-done");
 }

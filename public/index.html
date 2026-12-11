@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F3EC">
+<meta name="theme-color" content="#F6F5F2">
 <meta name="robots" content="noindex,nofollow">
-<title>Lunch? · for Олечка</title>
-<meta property="og:title" content="A small invitation for Олечка">
-<meta property="og:description" content="Open when you're ready.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237A1E2C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23FDFBF7'%3E%D0%9E%3C/text%3E%3C/svg%3E">
+<title>Lunch? ✨ for Олечка</title>
+<meta property="og:title" content="Hey Олечка 👋">
+<meta property="og:description" content="Let's get lunch soon?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%82%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap&subset=cyrillic,latin" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap&subset=cyrillic,latin" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,16 +19,14 @@
 
   <!-- 1. INVITE -->
   <section class="screen active" id="s-invite" aria-labelledby="invite-title">
-    <article class="card">
-      <div class="seal" aria-hidden="true"><span>О</span></div>
-      <p class="meta">Private invitation · Nº 1214</p>
-      <p class="greeting">Dearest <b>Олечка</b>,</p>
-      <h1 id="invite-title">Let's get <em>lunch</em> soon?</h1>
-      <div class="rule"><i></i></div>
-      <p class="lede">Your presence is requested.<br><span>Refusal is statistically unlikely.</span></p>
+    <article class="card hero">
+      <span class="pill-badge">Lunch invite ✨</span>
+      <p class="hey">Hey <b>Олечка</b> 👋</p>
+      <h1 id="invite-title">Let's get lunch soon?</h1>
+      <p class="lede">No pressure. (Okay, a tiny bit of pressure.)</p>
       <div class="arena" id="arena">
-        <button class="btn btn-yes" id="btn-yes" type="button">Yes</button>
-        <button class="btn btn-no" id="btn-no" type="button">No</button>
+        <button class="btn btn-yes" id="btn-yes" type="button">Yes 😆</button>
+        <button class="btn btn-no" id="btn-no" type="button">No 😬</button>
       </div>
       <p class="quip" id="quip" aria-live="polite">&nbsp;</p>
     </article>
@@ -37,83 +35,80 @@
   <!-- 3. RESTAURANTS -->
   <section class="screen" id="s-places" aria-labelledby="places-title">
     <article class="card">
-      <p class="meta">Step 01 / 04 · Venue</p>
-      <h2 id="places-title">Where shall we <em>dine?</em></h2>
-      <p class="lede small"><span class="hover-hint">Hover over</span><span class="tap-hint">Tap</span> a restaurant for a peek at the menu. All in Uptown Charlotte.</p>
+      <span class="pill-badge">1 of 3</span>
+      <h2 id="places-title">Where should we go? 🍽️</h2>
+      <p class="lede small"><span class="hover-hint">Hover</span><span class="tap-hint">Tap</span> a spot to peek at the menu. All Uptown Charlotte.</p>
       <div class="tiles" id="tiles"></div>
     </article>
     <div class="bar">
-      <span class="bar-text" id="bar-places-text">Choose a restaurant</span>
-      <button class="btn btn-go" id="go-places" type="button" disabled>Continue</button>
+      <span class="bar-text" id="bar-places-text">Pick a spot</span>
+      <button class="btn btn-go" id="go-places" type="button" disabled>Next →</button>
     </div>
   </section>
 
   <!-- 4. DATE & TIME -->
   <section class="screen" id="s-when" aria-labelledby="when-title">
     <article class="card">
-      <button class="back" data-back="s-places" type="button">← Back</button>
-      <p class="meta">Step 02 / 04 · Date &amp; time</p>
-      <h2 id="when-title">And <em>when?</em></h2>
+      <button class="back" data-back="s-places" type="button">‹ Back</button>
+      <span class="pill-badge">2 of 3</span>
+      <h2 id="when-title">When works? 📅</h2>
       <p class="lede small" id="when-note"></p>
       <div id="calendar"></div>
       <div id="times-wrap" hidden>
-        <p class="meta gold">Lunch time</p>
+        <h3>What time? 🕐</h3>
         <div class="times" id="times"></div>
       </div>
     </article>
     <div class="bar">
-      <span class="bar-text" id="bar-when-text">Choose a day</span>
-      <button class="btn btn-go" id="go-when" type="button" disabled>Continue</button>
+      <span class="bar-text" id="bar-when-text">Pick a day</span>
+      <button class="btn btn-go" id="go-when" type="button" disabled>Next →</button>
     </div>
   </section>
 
   <!-- 5. SURVEY -->
   <section class="screen" id="s-survey" aria-labelledby="survey-title">
     <article class="card">
-      <button class="back" data-back="s-when" type="button">← Back</button>
-      <p class="meta">Step 03 / 04 · One last thing</p>
-      <h2 id="survey-title">How ridiculous is this <em>invitation?</em></h2>
-      <p class="lede small">Be honest. Tung can take it. (Probably.)</p>
+      <button class="back" data-back="s-when" type="button">‹ Back</button>
+      <span class="pill-badge">3 of 3</span>
+      <h2 id="survey-title">How ridiculous is this? 😂</h2>
+      <p class="lede small">Be honest—Tung can take it.</p>
       <div class="meter">
         <div class="score"><b id="meter-num">5</b><span> / 10</span></div>
         <div class="verdict" id="meter-label"></div>
-        <input type="range" id="ridiculous" min="1" max="10" step="1" value="5" aria-label="How ridiculous is this invitation, from 1 to 10">
-        <div class="range-ends"><span>Perfectly normal</span><span>Peak ridiculous</span></div>
+        <input type="range" id="ridiculous" min="1" max="10" step="1" value="5" aria-label="How ridiculous is this, from 1 to 10">
+        <div class="range-ends"><span>Totally normal</span><span>Peak ridiculous</span></div>
       </div>
       <div class="presets" id="presets"></div>
-      <label class="meta gold" for="note">A note for the record · optional</label>
-      <textarea id="note" maxlength="500" rows="3" placeholder="Anything you'd like to add…"></textarea>
+      <label class="label" for="note">Anything to add? <span>Optional</span></label>
+      <textarea id="note" maxlength="500" rows="3" placeholder="Say something nice (or not)…"></textarea>
     </article>
     <div class="bar">
-      <span class="bar-text">Nearly there</span>
-      <button class="btn btn-go" id="go-submit" type="button">Send my answer</button>
+      <span class="bar-text">Last step 🙌</span>
+      <button class="btn btn-go" id="go-submit" type="button">Lock it in ✨</button>
     </div>
   </section>
 
   <!-- 6. CONFIRMED -->
   <section class="screen" id="s-done" aria-labelledby="done-title">
-    <article class="card ticket">
-      <div class="seal big" aria-hidden="true" id="done-seal"><span>О</span></div>
-      <p class="meta" id="done-meta">Reservation confirmed · Nº 1214</p>
-      <h2 id="done-title">It's a <em>date,</em> Олечка.</h2>
-      <p class="lede small" id="done-sub">Your answer is on its way to Tung.</p>
-      <div class="perf" aria-hidden="true"></div>
+    <article class="card pass">
+      <div class="pass-top">
+        <span class="pill-badge ok" id="done-badge">Confirmed ✓</span>
+        <h2 id="done-title">It's a date, Олечка! 🥂</h2>
+        <p class="lede small" id="done-sub">Your answer is on its way to Tung.</p>
+      </div>
+      <div class="notch" aria-hidden="true"></div>
       <dl class="details" id="details"></dl>
-      <div class="perf" aria-hidden="true"></div>
       <p class="fine" id="done-foot"></p>
-      <button class="btn btn-ghost" id="retry" type="button" hidden>Try again</button>
+      <button class="btn btn-outline wide" id="retry" type="button" hidden>Try again 🔁</button>
     </article>
   </section>
 </main>
 
-<!-- Confirmation dialog -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
   <div class="modal-card">
-    <p class="meta">Wonderful</p>
-    <h2 id="modal-title">GREAT!</h2>
-    <p class="modal-line">Glad you want to have lunch <span class="em">😏</span></p>
-    <p class="muted">I'll pretend I wasn't nervous.</p>
-    <button class="btn btn-yes wide" id="modal-go" type="button">Choose the restaurant →</button>
+    <h2 id="modal-title">GREAT! 😏</h2>
+    <p class="modal-line">Glad you want to have lunch. Now for the important part.</p>
+    <button class="btn btn-yes wide" id="modal-go" type="button">Pick a spot →</button>
   </div>
 </div>
 
@@ -121,9 +116,10 @@
 <div class="sheet-wrap" id="sheet-wrap" hidden>
   <div class="sheet-backdrop" id="sheet-backdrop"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu preview">
+    <div class="grab" aria-hidden="true"></div>
     <button class="sheet-x" id="sheet-x" type="button" aria-label="Close">✕</button>
     <div id="sheet-body"></div>
-    <button class="btn btn-go wide" id="sheet-pick" type="button">Choose this restaurant</button>
+    <button class="btn btn-go wide" id="sheet-pick" type="button">Pick this spot</button>
   </div>
 </div>
 
