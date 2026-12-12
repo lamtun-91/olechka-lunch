@@ -18,7 +18,7 @@ const RESTAURANTS = {
 const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM"];
 const FIRST_DAY = "2026-12-14";
 const LAST_DAY = "2027-01-15";
-const INVITE_LABELS = ["Boorrriingg 🥱", "Totally what any normal person would do 😬", "Okay, that's a little excessive 😂", "You're an idiot 🤪", "100% unhinged 💀"];
+const INVITE_LABELS = ["Boorrriingg 🥱", "Totally what any normal person would do 😬", "Okay, that was a solid \"meet expectation\" 😂", "You're an idiot 🤪", "100% unhinged 💀"];
 const DESK_LABELS = ["Poker face the entire time 😐", "Tiny smirk, nobody noticed 😏", "Definitely smiling at my phone 😊", "Trying very hard not to laugh out loud 🤭", "Full-on giggling, coworkers are concerned 😭"];
 
 app.disable("x-powered-by");
