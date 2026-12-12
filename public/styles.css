@@ -228,3 +228,6 @@ body.kgb-mode .bg-emoji{display:none}
 .kgb-emblem{display:block;height:clamp(150px,24vh,200px);width:auto;margin:0 auto 4px;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(240,212,137,.18));animation:kgbIn .9s .1s both cubic-bezier(.2,.8,.2,1)}
 .kgb .kgb-rule{margin-top:18px}
+
+/* keep the bonus button label on one line on small phones */
+#go-bonus{white-space:nowrap;padding-left:16px;padding-right:16px}

@@ -61,13 +61,7 @@ $("#kgb-open").addEventListener("click", () => {
 /* ---------- Screen 1: the runaway No ---------- */
 const arena = $("#arena"), yes = $("#btn-yes"), no = $("#btn-no"), quip = $("#quip");
 const MAX_DODGES = 5;
-const lines = [
-  "Nice try 👀",
-  "That button seems broken…",
-  "Still no? Bold choice 🤨",
-  "It's getting nervous…",
-  "Okay, it gave up. Only Yes left 😌",
-];
+const lines = ["That button seems broken..."];
 let noPos = { x: 0, y: 0 }, lastDodge = 0, hidden = false;
 const size = (el) => ({ w: el.offsetWidth, h: el.offsetHeight });
 function place(el, x, y, extra = "") { el.style.transform = "translate(" + x + "px," + y + "px) " + extra; }
@@ -86,7 +80,7 @@ function dodge(e) {
   const now = performance.now();
   if (now - lastDodge < 450) return;
   lastDodge = now; state.dodges++;
-  quip.textContent = lines[Math.min(state.dodges, lines.length) - 1];
+  quip.textContent = lines[0];
   quip.classList.remove("swap"); void quip.offsetWidth; quip.classList.add("swap");
   const A = arena.getBoundingClientRect(), y = size(yes), n = size(no), yp = yesPos();
   if (state.dodges >= MAX_DODGES) {
@@ -274,11 +268,12 @@ async function lockIn() {
   btn.disabled = false; btn.textContent = "Lock it in ✨";
   passRows(false);
   $("#done-badge").textContent = ok ? "Confirmed ✓" : "Not sent yet";
-  $("#done-title").textContent = ok ? "Locked in, Олечка! 🥂" : "Hmm, that didn't send 😬";
-  $("#done-sub").textContent = ok ? "Sent to Tung." : "Tap try again, or just text Tung your picks.";
+  $("#done-title").textContent = ok ? "Can't wait to see you, Олечка! 🥂" : "Hmm, that didn't send 😬";
+  $("#done-sub").textContent = ok ? "" : "Tap try again, or just text Tung your picks.";
   $("#done-foot").textContent = "";
   $("#retry").hidden = ok;
   $("#bonus").hidden = !ok;
+  $("#done-sub").hidden = !$("#done-sub").textContent;
   show("s-done");
 }
 $("#retry").addEventListener("click", lockIn);
@@ -298,10 +293,11 @@ async function sendSurvey() {
   passRows(true);
   $("#done-badge").textContent = ok ? "Answers received ✓" : "Answers not sent";
   $("#done-title").textContent = ok ? "Thank you, Олечка! 🥰" : "Hmm, that didn't send 😬";
-  $("#done-sub").textContent = ok ? "Sent to Tung." : "Tap send again, or just text Tung your answers.";
+  $("#done-sub").textContent = ok ? "" : "Tap send again, or just text Tung your answers.";
   $("#done-foot").textContent = ok ? "See you at lunch 🥰" : "";
   $("#bonus").hidden = true;
   $("#retry").hidden = true;
+  $("#done-sub").hidden = !$("#done-sub").textContent;
   show("s-done");
   if (!ok) { btn.disabled = false; }
 }
