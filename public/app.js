@@ -216,7 +216,7 @@ function updateWhen() {
 $("#go-when").addEventListener("click", lockIn);
 
 /* ---------- Screens 5 & 5b: 1-5 option cards ---------- */
-const INVITE_OPTS = ["Boorrriingg 🥱", "Totally what any normal person would do 😬", "Okay, that was a solid \"meet expectation\" 😂", "You're an idiot 🤪", "100% unhinged 💀"];
+const INVITE_OPTS = ["Boooorrrriiiing 🥱", "Totally what any normal person would do 😬", "Meets expectations. Barely. 😂", "You're an idiot 🤪", "100% unhinged 💀"];
 const DESK_OPTS = [
   "Poker face the entire time 😐",
   "Tiny smirk, nobody noticed 😏",
