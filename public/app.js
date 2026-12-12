@@ -42,12 +42,21 @@ function crest(r) {
 }
 
 /* ---------- state + nav ---------- */
-const state = { restaurant: null, date: null, time: null, invite: null, desk: null, dodges: 0 };
+const state = { restaurant: null, date: null, time: null, invite: null, desk: null, dodges: 0, bookingId: null };
+document.body.classList.add("kgb-mode");
 function show(id) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
+  document.body.classList.toggle("kgb-mode", id === "s-kgb");
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", id === "s-kgb" ? "#4A0810" : "#F6F5F2");
   scrollTo(0, 0);
 }
 $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
+
+/* ---------- Screen 0: opener ---------- */
+$("#kgb-open").addEventListener("click", () => {
+  const k = $("#s-kgb"); k.classList.add("leaving");
+  setTimeout(() => { k.classList.remove("leaving"); show("s-invite"); layout(); }, 480);
+});
 
 /* ---------- Screen 1: the runaway No ---------- */
 const arena = $("#arena"), yes = $("#btn-yes"), no = $("#btn-no"), quip = $("#quip");
@@ -210,7 +219,7 @@ function updateWhen() {
   $("#go-when").disabled = !ok;
   $("#bar-when-text").textContent = ok ? prettyDate(state.date).replace(/^\w+, /, "") + ", " + state.time : state.date ? "Now pick a time" : "Pick a day";
 }
-$("#go-when").addEventListener("click", () => show("s-survey"));
+$("#go-when").addEventListener("click", lockIn);
 
 /* ---------- Screens 5 & 5b: 1-5 option cards ---------- */
 const INVITE_OPTS = [
@@ -241,30 +250,60 @@ buildOptions("#opts-invite", INVITE_OPTS, "invite", () => { $("#go-survey").disa
 buildOptions("#opts-desk", DESK_OPTS, "desk", () => { $("#go-submit").disabled = false; $("#bar-desk-text").textContent = state.desk + " / 5"; });
 $("#go-survey").addEventListener("click", () => show("s-desk"));
 
-/* ---------- Screen 6: send + confirmation ---------- */
-async function submit() {
-  if (!state.desk) return;
+/* ---------- Lock in the lunch (after date & time) ---------- */
+function passRows(withSurvey) {
   const r = byId[state.restaurant];
-  const payload = { restaurant: state.restaurant, date: state.date, time: state.time, invite: state.invite, inviteLabel: INVITE_OPTS[state.invite - 1], desk: state.desk, deskLabel: DESK_OPTS[state.desk - 1], ridiculous: state.invite, ridiculousLabel: INVITE_OPTS[state.invite - 1], note: $("#note").value.trim(), noDodges: state.dodges };
+  const rows = [["Restaurant", esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(state.date))], ["Time", esc(state.time)]];
+  if (withSurvey) {
+    rows.push(["The invite", state.invite + " / 5<small>" + esc(INVITE_OPTS[state.invite - 1]) + "</small>"]);
+    rows.push(["Giggling at her desk", state.desk + " / 5<small>" + esc(DESK_OPTS[state.desk - 1]) + "</small>"]);
+    const note = $("#note").value.trim();
+    if (note) rows.push(["Note", "<small style='font-size:15px;color:inherit;font-family:inherit'>" + esc(note) + "</small>"]);
+  }
+  $("#details").innerHTML = rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("");
+}
+async function lockIn() {
+  const btn = $("#go-when"); btn.disabled = true; btn.textContent = "Locking in… ✨";
+  let ok = false;
+  try {
+    const res = await fetch("/api/submit", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ restaurantId: state.restaurant, restaurant: state.restaurant, date: state.date, time: state.time, noDodges: state.dodges }) });
+    const j = await res.json().catch(() => ({}));
+    ok = res.ok && j.ok; if (ok) state.bookingId = j.id;
+  } catch (_) { ok = false; }
+  btn.disabled = false; btn.textContent = "Lock it in ✨";
+  passRows(false);
+  $("#done-badge").textContent = ok ? "Confirmed ✓" : "Not sent yet";
+  $("#done-title").textContent = ok ? "Locked in, Олечка! 🥂" : "Hmm, that didn't send 😬";
+  $("#done-sub").textContent = ok ? "Sent to Tung." : "Tap try again, or just text Tung your picks.";
+  $("#done-foot").textContent = "";
+  $("#retry").hidden = ok;
+  $("#bonus").hidden = !ok;
+  show("s-done");
+}
+$("#retry").addEventListener("click", lockIn);
+$("#go-bonus").addEventListener("click", () => show("s-survey"));
+
+/* ---------- Survey (after confirmation) ---------- */
+async function sendSurvey() {
+  if (!state.desk) return;
   const btn = $("#go-submit"); btn.disabled = true; btn.textContent = "Sending… ✨";
   let ok = false;
   try {
-    const res = await fetch("/api/submit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+    const res = await fetch("/api/survey", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: state.bookingId, invite: state.invite, desk: state.desk, note: $("#note").value.trim() }) });
     ok = res.ok;
   } catch (_) { ok = false; }
-  btn.disabled = false; btn.textContent = "Lock it in ✨";
-  const rows = [["Restaurant", esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(payload.date))], ["Time", esc(payload.time)],
-    ["The invite", payload.invite + " / 5<small>" + esc(payload.inviteLabel) + "</small>"],
-    ["Giggling at her desk", payload.desk + " / 5<small>" + esc(payload.deskLabel) + "</small>"]];
-  if (payload.note) rows.push(["Note", "<small style='font-size:15px;color:inherit;font-family:inherit'>" + esc(payload.note) + "</small>"]);
-  $("#details").innerHTML = rows.map(([k, v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("");
-  $("#done-badge").textContent = ok ? "Confirmed ✓" : "Not sent yet";
-  $("#done-title").textContent = ok ? "It's a date, Олечка! 🥂" : "Hmm, that didn't send 😬";
-  $("#done-sub").textContent = ok ? "Your answer is on its way to Tung." : "Tap try again, or just text Tung your picks.";
+  btn.disabled = false; btn.textContent = "Send answers ✨";
+  passRows(true);
+  $("#done-badge").textContent = ok ? "Answers received ✓" : "Answers not sent";
+  $("#done-title").textContent = ok ? "Thank you, Олечка! 🥰" : "Hmm, that didn't send 😬";
+  $("#done-sub").textContent = ok ? "Sent to Tung." : "Tap send again, or just text Tung your answers.";
   $("#done-foot").textContent = ok ? "See you at lunch 🥰" : "";
-  $("#retry").hidden = ok;
+  $("#bonus").hidden = true;
+  $("#retry").hidden = true;
   show("s-done");
+  if (!ok) { btn.disabled = false; }
 }
-$("#go-submit").addEventListener("click", submit);
-$("#retry").addEventListener("click", submit);
+$("#go-submit").addEventListener("click", sendSurvey);
 })();

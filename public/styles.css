@@ -180,3 +180,46 @@ textarea::placeholder{color:#a3a3a8}
 .opt.sel .opt-n{background:var(--coral);color:#fff}
 .menu li{display:block}
 .menu li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:12px;vertical-align:middle}
+
+/* ---- bonus questions on the confirmation pass ---- */
+.bonus{padding:4px 0 22px}
+.bonus .btn.wide{width:calc(100% - 44px);margin:6px 22px 0}
+.bonus-note{text-align:center;color:var(--slate);font-size:13px;margin:10px 0 0;font-style:italic}
+.bonus[hidden]{display:none}
+
+/* ---- opening splash: velvet red ---- */
+body.kgb-mode{background:#3A050B}
+body.kgb-mode .bg-emoji{display:none}
+#app:has(#s-kgb.active){max-width:none;padding:0}
+.kgb{position:relative;min-height:100dvh;overflow:hidden;color:#F6EBD3;
+  background:
+    radial-gradient(120% 80% at 50% 38%, rgba(255,120,120,.10), transparent 60%),
+    radial-gradient(140% 110% at 50% 45%, #7A0F1D 0%, #5A0A14 42%, #4A0810 68%, #3A050B 100%);}
+.kgb::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.kgb::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.55) 100%);}
+.kgb-frame{position:absolute;inset:14px;border:1px solid rgba(227,194,122,.55);pointer-events:none;z-index:1}
+.kgb-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(227,194,122,.22)}
+.kgb-frame::after{content:"";position:absolute;left:0;right:0;top:50%;height:0}
+.kgb-inner{position:relative;z-index:2;min-height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:max(40px,env(safe-area-inset-top)) 34px max(40px,env(safe-area-inset-bottom))}
+.kgb-star{width:64px;height:64px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));animation:kgbIn .9s .1s both cubic-bezier(.2,.8,.2,1)}
+.kgb-eye{font-family:"Russo One","Plus Jakarta Sans",sans-serif;font-size:14px;letter-spacing:.28em;color:#E3C27A;margin:22px 0 0;text-transform:uppercase;animation:kgbIn .9s .25s both}
+.kgb-eye span{font-size:11px;margin:0 6px;opacity:.9}
+.kgb-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:180px;margin:20px 0 22px;animation:kgbIn .9s .35s both}
+.kgb-rule::before,.kgb-rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#E3C27A)}
+.kgb-rule::after{background:linear-gradient(90deg,#E3C27A,transparent)}
+.kgb-rule i{width:9px;height:9px;background:#E3C27A;transform:rotate(45deg)}
+.kgb-title{font-family:"Russo One","Plus Jakarta Sans",sans-serif;font-weight:400;font-size:clamp(52px,16vw,84px);line-height:.98;letter-spacing:.02em;color:#F8EFD9;margin:0;text-transform:uppercase;
+  text-shadow:0 3px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.4);animation:kgbIn .9s .45s both}
+.kgb-quote{font-family:"Inter",sans-serif;font-style:italic;font-size:clamp(17px,4.8vw,21px);line-height:1.45;color:#F1DFC0;margin:26px 0 34px;max-width:340px;animation:kgbIn .9s .6s both}
+.kgb-btn{font-family:"Russo One","Plus Jakarta Sans",sans-serif;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#4A0810;
+  background:linear-gradient(180deg,#F3DDA6,#DDB86A 60%,#C9A054);border:1px solid #F6E6BC;border-radius:4px;padding:17px 34px;cursor:pointer;
+  box-shadow:0 2px 0 #8E6B2E,0 14px 30px -10px rgba(0,0,0,.6);transition:transform .15s,filter .2s;animation:kgbIn .9s .75s both}
+.kgb-btn:active{transform:translateY(2px);box-shadow:0 0 0 #8E6B2E,0 8px 18px -10px rgba(0,0,0,.6)}
+.kgb-btn:hover{filter:brightness(1.05)}
+.kgb-btn span{margin-left:6px}
+.kgb-foot{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));left:0;right:0;font-family:"Russo One","Plus Jakarta Sans",sans-serif;font-size:10.5px;letter-spacing:.3em;color:rgba(227,194,122,.7);margin:0}
+@keyframes kgbIn{from{opacity:0;transform:translateY(14px)}}
+.kgb.leaving{animation:kgbOut .55s forwards ease-in}
+@keyframes kgbOut{to{opacity:0;transform:scale(1.04)}}
