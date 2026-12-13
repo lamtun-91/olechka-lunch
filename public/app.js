@@ -46,8 +46,9 @@ const state = { restaurant: null, date: null, time: null, invite: null, desk: nu
 document.body.classList.add("kgb-mode");
 function show(id) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
-  document.body.classList.toggle("kgb-mode", id === "s-kgb");
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", id === "s-kgb" ? "#4A0810" : "#F6F5F2");
+  const dark = id === "s-kgb" || id === "s-jk";
+  document.body.classList.toggle("kgb-mode", dark);
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", dark ? "#4A0810" : "#F6F5F2");
   scrollTo(0, 0);
 }
 $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
@@ -55,6 +56,12 @@ $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.datase
 /* ---------- Screen 0: opener ---------- */
 $("#kgb-open").addEventListener("click", () => {
   const k = $("#s-kgb"); k.classList.add("leaving");
+  setTimeout(() => { k.classList.remove("leaving"); show("s-jk"); }, 480);
+});
+
+/* ---------- Screen 0b: "JK, no spying required" ---------- */
+$("#jk-go").addEventListener("click", () => {
+  const k = $("#s-jk"); k.classList.add("leaving");
   setTimeout(() => { k.classList.remove("leaving"); show("s-invite"); layout(); }, 480);
 });
 
@@ -218,11 +225,11 @@ $("#go-when").addEventListener("click", lockIn);
 /* ---------- Screens 5 & 5b: 1-5 option cards ---------- */
 const INVITE_OPTS = ["Boooorrrriiiing 🥱", "Totally what any normal person would do 😬", "Meets expectations. Barely. 😂", "You're an idiot 🤪", "100% unhinged 💀"];
 const DESK_OPTS = [
-  "Poker face the entire time 😐",
-  "Tiny smirk, nobody noticed 😏",
-  "Definitely smiling at my phone 😊",
-  "Trying very hard not to laugh out loud 🤭",
-  "Full-on giggling, coworkers are concerned 😭",
+  "Stone cold. Professional. 😐",
+  "Smiled on the inside 🙂",
+  "Grinned like a weirdo 😁",
+  "Snorted. Denied it. 🤭",
+  "Fled the building 😂",
 ];
 const split = (t) => { const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)$/u); return m ? [m[1].trim(), m[2]] : [t, ""]; };
 function buildOptions(boxId, opts, key, after) {
@@ -244,7 +251,7 @@ function passRows(withSurvey) {
   const rows = [["Restaurant", esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(state.date))], ["Time", esc(state.time)]];
   if (withSurvey) {
     rows.push(["The invite", state.invite + " / 5<small>" + esc(INVITE_OPTS[state.invite - 1]) + "</small>"]);
-    rows.push(["Giggling at her desk", state.desk + " / 5<small>" + esc(DESK_OPTS[state.desk - 1]) + "</small>"]);
+    rows.push(["Desk giggle level", state.desk + " / 5<small>" + esc(DESK_OPTS[state.desk - 1]) + "</small>"]);
     const note = $("#note").value.trim();
     if (note) rows.push(["Note", "<small style='font-size:15px;color:inherit;font-family:inherit'>" + esc(note) + "</small>"]);
   }
@@ -289,6 +296,7 @@ async function sendSurvey() {
   $("#done-title").textContent = ok ? "Thank you, Олечка! 🥰" : "Hmm, that didn't send 😬";
   $("#done-sub").textContent = ok ? "" : "Tap send again, or just text Tung your answers.";
   $("#done-foot").textContent = ok ? "See you at lunch 🥰" : "";
+  $("#closer").hidden = !ok;
   $("#bonus").hidden = true;
   $("#retry").hidden = true;
   $("#done-sub").hidden = !$("#done-sub").textContent;

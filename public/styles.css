@@ -190,7 +190,7 @@ textarea::placeholder{color:#a3a3a8}
 /* ---- opening splash: velvet red ---- */
 body.kgb-mode{background:#3A050B}
 body.kgb-mode .bg-emoji{display:none}
-#app:has(#s-kgb.active){max-width:none;padding:0}
+#app:has(#s-kgb.active),#app:has(#s-jk.active){max-width:none;padding:0}
 .kgb{position:relative;min-height:100dvh;overflow:hidden;color:#F6EBD3;
   background:
     radial-gradient(120% 80% at 50% 38%, rgba(255,120,120,.10), transparent 60%),
@@ -231,3 +231,16 @@ body.kgb-mode .bg-emoji{display:none}
 
 /* keep the bonus button label on one line on small phones */
 #go-bonus{white-space:nowrap;padding-left:16px;padding-right:16px}
+
+/* ---- "JK, no spying required" beat between the opener and the invite ---- */
+.jk-title{font-size:clamp(40px,12vw,64px);line-height:1.02;animation-delay:.1s}
+.jk-title .em{display:inline-block;text-transform:none;text-shadow:none}
+#s-jk .kgb-rule{animation-delay:.3s}
+.jk-quote{animation-delay:.5s}
+.jk-btn{animation-delay:.7s}
+
+/* ---- closer after she sends her answers ---- */
+.closer{margin:0 22px 22px;padding:18px 18px 16px;border-radius:18px;background:#F2F1EE;text-align:center}
+.closer[hidden]{display:none}
+.closer-q{margin:0 0 6px;font-size:15px;color:var(--slate);line-height:1.4}
+.closer-a{margin:0;font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.015em;color:var(--ink)}
