@@ -10,10 +10,11 @@ const BOOKINGS_FILE = path.join(DATA_DIR, "bookings.json"); // current state of 
 
 const RESTAURANTS = {
   "fin-and-fino": "Fin & Fino",
-  "roosters": "Rooster's Wood-Fired Kitchen",
+  "bernardins": "Bernardin's",
   "coquette": "Coquette",
   "luce": "Luce Ristorante",
-  "moa": "MOA Korean BBQ",
+  "church-and-union": "Church and Union",
+  "surprise": "Surprise!",
 };
 const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM"];
 const FIRST_DAY = "2026-12-14";
