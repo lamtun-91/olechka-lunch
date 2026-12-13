@@ -244,3 +244,4 @@ body.kgb-mode .bg-emoji{display:none}
 .closer[hidden]{display:none}
 .closer-q{margin:0 0 6px;font-size:15px;color:var(--slate);line-height:1.4}
 .closer-a{margin:0;font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.015em;color:var(--ink)}
+.cue:empty{display:none}

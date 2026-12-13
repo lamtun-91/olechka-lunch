@@ -20,18 +20,18 @@ const R = [
   { id: "luce", name: "Luce", cuisine: "Italian", addr: "Truist Center Plaza",
     hours: "Weekday lunch", days: [1,2,3,4,5], daysNote: "Luce serves lunch Monday to Friday.",
     menu: ["Spaghetti alla Carbonara","Lasagna Emiliana","Agnolotti Piemontese","Burrata con Prosciutto","Gnocchi alla Sorrentina","Pollo alla Parmigiana"] },
-  { id: "church-and-union", name: "Church and Union", cuisine: "Modern American", addr: "127 N Tryon St",
-    hours: "Brunch Fri from 10:30 AM · Sat & Sun from 10 AM · closed Mon–Thu daytime", days: [0,5,6], daysNote: "Church and Union serves brunch Friday to Sunday.",
-    menu: ["Shrimp and Grits","Fried Chicken Sandwich","The CU Burger","Wedge Salad","Avocado Toast","French Toast, banana flambé"] },
-  { id: "surprise", name: "Surprise me!!", cuisine: "You pick the day, Tung picks the spot", addr: "Somewhere delicious in Uptown", surprise: true,
-    hours: "Any lunch day works", days: [0,1,2,3,4,5,6], daysNote: "Any day works for a surprise.",
+  { id: "mimosa-grill", name: "Mimosa Grill", cuisine: "Southern American", addr: "327 S Tryon St",
+    hours: "Lunch Mon–Fri from 11 AM", days: [1,2,3,4,5], daysNote: "Mimosa Grill serves lunch Monday to Friday.",
+    menu: ["Seafood Gumbo","Great American Burger","Grilled Chicken Sandwich","Bang Bang Chicken Bowl","Smoked Salmon Salad Wrap","Lemongrass Salmon"] },
+  { id: "surprise", name: "Surprise me!!", cuisine: "You pick the day, I pick the spot", addr: "Somewhere delicious in Uptown", surprise: true,
+    hours: "Any lunch day works", days: [0,1,2,3,4,5,6], daysNote: "Weekdays work for a surprise.",
     menu: ["Top secret 🤫","Tung's pick, revealed at lunch","Possibly somewhere on this list…","Dress cute, ask no questions"] },
 ];
 const byId = Object.fromEntries(R.map((r) => [r.id, r]));
 
 // Clean tinted logo badges: dark-ink monogram + a tiny line icon on a soft tint
 function crest(r) {
-  const T = { "fin-and-fino": ["#E3EEF2", "#10394B"], "bernardins": ["#F1E8F5", "#5B2A6E"], "coquette": ["#F8E5EC", "#8A2F4D"], "luce": ["#F4EDD6", "#6B5412"], "church-and-union": ["#E6EFE4", "#2C5436"], "surprise": ["#FCEFD2", "#8A5A00"] }[r.id];
+  const T = { "fin-and-fino": ["#E3EEF2", "#10394B"], "bernardins": ["#F1E8F5", "#5B2A6E"], "coquette": ["#F8E5EC", "#8A2F4D"], "luce": ["#F4EDD6", "#6B5412"], "mimosa-grill": ["#FBEADB", "#8A4318"], "surprise": ["#FCEFD2", "#8A5A00"] }[r.id];
   const bg = T[0], ink = T[1];
   const H = 'font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" fill="' + ink + '" text-anchor="middle"';
   const art = {
@@ -39,8 +39,8 @@ function crest(r) {
     "bernardins": '<path d="M42 18h16l-2 12a6 6 0 0 1-12 0z" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round" opacity=".6"/><path d="M50 36v8M44 44h12" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><text x="50" y="80" ' + H + ' font-size="32">B</text>',
     "coquette": '<path d="M50 30c-7-10-21-10-21-2s12 9 21 2zM50 30c7-10 21-10 21-2s-12 9-21 2z" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linejoin="round" opacity=".6"/><circle cx="50" cy="30" r="3" fill="' + ink + '" opacity=".6"/><text x="50" y="76" ' + H + ' font-size="38">C</text>',
     "luce": '<circle cx="50" cy="32" r="8" fill="none" stroke="' + ink + '" stroke-width="2.4" opacity=".6"/><g stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" opacity=".6"><path d="M50 15v5M50 44v5M33 32h5M62 32h5M38 20l3 3M59 41l3 3M62 20l-3 3M41 41l-3 3"/></g><text x="50" y="80" ' + H + ' font-size="30" letter-spacing="1">LUCE</text>',
-    "church-and-union": '<path d="M50 14v12M45 19h10" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" opacity=".6"/><text x="50" y="76" ' + H + ' font-size="24" letter-spacing="0.5">C&amp;U</text>',
-    "surprise": '<rect x="36" y="24" width="28" height="20" rx="3" fill="none" stroke="' + ink + '" stroke-width="2.4" opacity=".6"/><path d="M50 24v20M36 31h28" fill="none" stroke="' + ink + '" stroke-width="2.4" opacity=".6"/><path d="M50 24c-6-9-14-4-8 0M50 24c6-9 14-4 8 0" fill="none" stroke="' + ink + '" stroke-width="2.2" opacity=".6"/><text x="50" y="78" ' + H + ' font-size="34">?</text>',
+    "mimosa-grill": '<path d="M50 15v6M43 17l2 5M57 17l-2 5" fill="none" stroke="' + ink + '" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M36 30h28l-3 13a4 4 0 0 1-4 3H43a4 4 0 0 1-4-3z" fill="none" stroke="' + ink + '" stroke-width="2.2" stroke-linejoin="round" opacity=".55"/><text x="50" y="80" ' + H + ' font-size="24" letter-spacing="0.5">MG</text>',
+    "surprise": '<text x="50" y="68" ' + H + ' font-size="58">?</text>',
   }[r.id];
   return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(r.name) + ' logo" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="' + bg + '"/>' + art + "</svg>";
 }
@@ -128,12 +128,9 @@ $("#modal-go").addEventListener("click", () => { $("#modal").hidden = true; show
 const tiles = $("#tiles"), pop = $("#popover"), sheetWrap = $("#sheet-wrap");
 tiles.innerHTML = R.map((r) => '<button type="button" class="tile" data-id="' + r.id + '"><span class="crest">' + crest(r) + "</span>" +
   '<span class="txt"><span class="name">' + esc(r.name) + '</span><span class="chip-tag">' + esc(r.cuisine) + "</span></span>" +
-  '<span class="cue">' + (r.surprise ? "Peek ›" : "Menu ›") + "</span></button>").join("");
+  '<span class="cue">' + (r.surprise ? "" : "Menu ›") + "</span></button>").join("");
 
 function menuHTML(r) {
-  if (r.surprise) return '<div class="mhead"><span class="crest">' + crest(r) + '</span><div><p class="mname">' + esc(r.name) + '</p><p class="msub">' + esc(r.cuisine) + "</p></div></div>" +
-    '<div class="callout"><span class="em">🎁</span><div><b>No peeking!</b><small>Pick any day that works. Tung will reveal the spot.</small></div></div>' +
-    '<ul class="menu">' + r.menu.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>";
   const egg = r.id === "fin-and-fino"
     ? '<div class="callout"><span class="em">🙄</span><div><b>REALLY? Fin again?!</b><small>Totally allowed. Just had to say it.</small></div></div>' : "";
   return egg + '<div class="mhead"><span class="crest">' + crest(r) + '</span><div><p class="mname">' + esc(r.name) + '</p><p class="msub">' + esc(r.cuisine) + " · " + esc(r.addr) + "</p></div></div>" +
@@ -155,7 +152,7 @@ function hidePop(tile) { pop.hidden = true; tile && tile.classList.remove("shake
 let sheetFor = null;
 function openSheet(id) {
   sheetFor = id; $("#sheet-body").innerHTML = menuHTML(byId[id]);
-  $("#sheet-pick").textContent = id === "fin-and-fino" ? "Yes, Fin again 🐟" : id === "surprise" ? "Surprise me! 🎁" : "Pick this spot";
+  $("#sheet-pick").textContent = id === "fin-and-fino" ? "Yes, Fin again 🐟" : "Pick this spot";
   sheetWrap.hidden = false;
 }
 const closeSheet = () => { sheetWrap.hidden = true; };
@@ -166,11 +163,12 @@ $("#sheet-pick").addEventListener("click", () => { choose(sheetFor); closeSheet(
 function choose(id) {
   if (state.restaurant !== id) { state.date = null; state.time = null; }
   state.restaurant = id;
-  $$(".tile").forEach((t) => { t.classList.toggle("selected", t.dataset.id === id); $(".cue", t).textContent = t.dataset.id === id ? "Picked ✓" : (byId[t.dataset.id].surprise ? "Peek ›" : "Menu ›"); });
-  $("#bar-places-text").textContent = id === "surprise" ? "Surprise me!! 🎁" : byId[id].name + (id === "fin-and-fino" ? " (again 🙄)" : "");
+  $$(".tile").forEach((t) => { t.classList.toggle("selected", t.dataset.id === id); $(".cue", t).textContent = t.dataset.id === id ? "Picked ✓" : (byId[t.dataset.id].surprise ? "" : "Menu ›"); });
+  $("#bar-places-text").textContent = id === "surprise" ? "Surprise me!!" : byId[id].name + (id === "fin-and-fino" ? " (again 🙄)" : "");
   $("#go-places").disabled = false;
 }
 $$(".tile").forEach((t) => {
+  if (t.dataset.id === "surprise") { t.addEventListener("click", () => { pop.hidden = true; choose("surprise"); }); return; }
   if (canHover) {
     t.addEventListener("pointerenter", () => showPop(t));
     t.addEventListener("pointerleave", () => hidePop(t));
@@ -185,14 +183,14 @@ addEventListener("scroll", () => { pop.hidden = true; }, { passive: true });
 $("#go-places").addEventListener("click", () => { pop.hidden = true; buildWhen(); show("s-when"); });
 
 /* ---------- Screen 4: calendar ---------- */
-const FIRST = new Date(2026, 11, 14), LAST = new Date(2027, 0, 15);
-const HOLIDAYS = { "2026-12-25": "Xmas", "2027-01-01": "NYD" };
+const FIRST = new Date(2026, 11, 14), LAST = new Date(2027, 0, 31);
+const HOLIDAYS = { "2026-12-22": "", "2026-12-23": "", "2026-12-25": "Xmas", "2027-01-01": "NYD" };
 const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM"];
 const prettyDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); };
 function buildWhen() {
   const r = byId[state.restaurant];
-  $("#when-note").textContent = "Dec 14 to Jan 15. " + (r.daysNote || r.name + " serves lunch every day.");
+  $("#when-note").textContent = "Dec 14 to Jan 31. " + (r.daysNote || r.name + " serves lunch every day.");
   const cal = $("#calendar"); cal.innerHTML = "";
   const todayIso = iso(new Date());
   for (const [yr, mo] of [[2026, 11], [2027, 0]]) {
@@ -208,7 +206,7 @@ function buildWhen() {
       const k = iso(d), dow = d.getDay(), we = dow === 0 || dow === 6;
       const b = document.createElement("button"); b.type = "button"; b.dataset.date = k;
       b.className = "day" + (we ? " we" : "") + (k === todayIso ? " today" : "") + (state.date === k ? " sel" : "");
-      const closed = !r.days.includes(dow) || HOLIDAYS[k] || k < todayIso;
+      const closed = !r.days.includes(dow) || we || k in HOLIDAYS || k < todayIso;
       b.disabled = !!closed;
       b.innerHTML = d.getDate() + (HOLIDAYS[k] ? "<small>" + HOLIDAYS[k] + "</small>" : "");
       b.setAttribute("aria-label", prettyDate(k) + (closed ? " (unavailable)" : ""));
@@ -236,7 +234,7 @@ const DESK_OPTS = [
   "Smiled on the inside 🙂",
   "Grinned like a weirdo 😁",
   "Snorted. Denied it. 🤭",
-  "Fled the building 😂",
+  "Fled my desk 😂",
 ];
 const split = (t) => { const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)$/u); return m ? [m[1].trim(), m[2]] : [t, ""]; };
 function buildOptions(boxId, opts, key, after) {
@@ -255,7 +253,7 @@ $("#go-survey").addEventListener("click", () => show("s-desk"));
 /* ---------- Lock in the lunch (after date & time) ---------- */
 function passRows(withSurvey) {
   const r = byId[state.restaurant];
-  const rows = [["Restaurant", r.surprise ? "Surprise! 🎁<small>Tung picks the spot</small>" : esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(state.date))], ["Time", esc(state.time)]];
+  const rows = [["Restaurant", r.surprise ? "Surprise!<small>Tung picks the spot</small>" : esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(state.date))], ["Time", esc(state.time)]];
   if (withSurvey) {
     rows.push(["The invite", state.invite + " / 5<small>" + esc(INVITE_OPTS[state.invite - 1]) + "</small>"]);
     rows.push(["Desk giggle level", state.desk + " / 5<small>" + esc(DESK_OPTS[state.desk - 1]) + "</small>"]);
@@ -300,7 +298,7 @@ async function sendSurvey() {
   btn.disabled = false; btn.textContent = "Send answers ✨";
   passRows(true);
   $("#done-badge").textContent = ok ? "Answers received ✓" : "Answers not sent";
-  $("#done-title").textContent = ok ? "Thank you, Олечка! 🥰" : "Hmm, that didn't send 😬";
+  $("#done-title").textContent = ok ? "WOW! I wasn't sure you'd make it through this whole thing 😂" : "Hmm, that didn't send 😬";
   $("#done-sub").textContent = ok ? "" : "Tap send again, or just text Tung your answers.";
   $("#done-foot").textContent = ok ? "See you at lunch 🥰" : "";
   $("#closer").hidden = !ok;
