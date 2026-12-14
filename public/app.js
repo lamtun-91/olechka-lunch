@@ -191,6 +191,7 @@ const prettyDate = (s) => { const [y, m, d] = s.split("-").map(Number); return n
 function buildWhen() {
   const r = byId[state.restaurant];
   $("#when-note").textContent = "Dec 14 to Jan 31. " + (r.daysNote || r.name + " serves lunch every day.");
+  $("#when-note").hidden = !!r.surprise;
   const cal = $("#calendar"); cal.innerHTML = "";
   const todayIso = iso(new Date());
   for (const [yr, mo] of [[2026, 11], [2027, 0]]) {
@@ -279,11 +280,66 @@ async function lockIn() {
   $("#done-foot").textContent = "";
   $("#retry").hidden = ok;
   $("#bonus").hidden = !ok;
+  $("#cal-add").hidden = !ok;
+  if (ok) setupCalendarLinks();
   $("#done-sub").hidden = !$("#done-sub").textContent;
   show("s-done");
 }
 $("#retry").addEventListener("click", lockIn);
 $("#go-bonus").addEventListener("click", () => show("s-survey"));
+
+/* ---------- Add to calendar (Google Calendar template + .ics fallback) ---------- */
+const CAL_TITLE = "ELSA Strategy";
+const CAL_TZ = "America/New_York";
+const CAL_GUEST = "ant.trading.nc@gmail.com"; // Tung, from his Gmail account
+function parseTime(t) {
+  const m = String(t).match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  let h = Number(m[1]) % 12; if (m[3].toUpperCase() === "PM") h += 12;
+  return { h, min: Number(m[2]) };
+}
+function stamp(dateIso, h, min) {
+  const [y, mo, d] = dateIso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d, h, min)); // wall-clock arithmetic only
+  const p = (n) => String(n).padStart(2, "0");
+  return "" + dt.getUTCFullYear() + p(dt.getUTCMonth() + 1) + p(dt.getUTCDate()) + "T" + p(dt.getUTCHours()) + p(dt.getUTCMinutes()) + "00";
+}
+function calendarEvent() {
+  const r = byId[state.restaurant];
+  const { h, min } = parseTime(state.time);
+  return {
+    start: stamp(state.date, h, min),
+    end: stamp(state.date, h + 2, min),
+    location: r.surprise ? "" : r.name + ", " + r.addr + ", Charlotte, NC",
+  };
+}
+function setupCalendarLinks() {
+  if (!state.date || !state.time || !state.restaurant) { $("#cal-add").hidden = true; return; }
+  const ev = calendarEvent();
+  const q = new URLSearchParams({ action: "TEMPLATE", text: CAL_TITLE, dates: ev.start + "/" + ev.end, ctz: CAL_TZ });
+  if (ev.location) q.set("location", ev.location);
+  if (CAL_GUEST) q.set("add", CAL_GUEST);
+  $("#gcal-link").href = "https://calendar.google.com/calendar/render?" + q.toString();
+  const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ELSA Strategy//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VTIMEZONE", "TZID:" + CAL_TZ,
+    "BEGIN:DAYLIGHT", "TZOFFSETFROM:-0500", "TZOFFSETTO:-0400", "TZNAME:EDT", "DTSTART:19700308T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU", "END:DAYLIGHT",
+    "BEGIN:STANDARD", "TZOFFSETFROM:-0400", "TZOFFSETTO:-0500", "TZNAME:EST", "DTSTART:19701101T020000", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU", "END:STANDARD",
+    "END:VTIMEZONE",
+    "BEGIN:VEVENT",
+    "UID:" + (state.bookingId || Date.now().toString(36)) + "@elsa-strategy",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
+    "DTSTART;TZID=" + CAL_TZ + ":" + ev.start,
+    "DTEND;TZID=" + CAL_TZ + ":" + ev.end,
+    "SUMMARY:" + icsEsc(CAL_TITLE),
+  ];
+  if (ev.location) lines.push("LOCATION:" + icsEsc(ev.location));
+  lines.push("END:VEVENT", "END:VCALENDAR", "");
+  const old = $("#ics-link").dataset.url;
+  if (old) URL.revokeObjectURL(old);
+  const url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+  $("#ics-link").href = url; $("#ics-link").dataset.url = url;
+}
 
 /* ---------- Survey (after confirmation) ---------- */
 async function sendSurvey() {
@@ -300,7 +356,7 @@ async function sendSurvey() {
   $("#done-badge").textContent = ok ? "Answers received ✓" : "Answers not sent";
   $("#done-title").textContent = ok ? "WOW! I wasn't sure you'd make it through this whole thing 😂" : "Hmm, that didn't send 😬";
   $("#done-sub").textContent = ok ? "" : "Tap send again, or just text Tung your answers.";
-  $("#done-foot").textContent = ok ? "See you at lunch 🥰" : "";
+  $("#done-foot").textContent = ok ? "See you soon!" : "";
   $("#closer").hidden = !ok;
   $("#bonus").hidden = true;
   $("#retry").hidden = true;

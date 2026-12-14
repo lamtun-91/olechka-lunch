@@ -122,7 +122,6 @@
       <button class="back" data-back="s-survey" type="button">‹ Back</button>
       <span class="pill-badge">Question 2 of 2</span>
       <h2 id="desk-title">Be honest, how bad was the giggle? 😂</h2>
-      <p class="lede small">Coworkers may be watching.</p>
       <div class="options" id="opts-desk" role="radiogroup" aria-labelledby="desk-title"></div>
       <label class="label" for="note">Anything to add? <span>Optional</span></label>
       <textarea id="note" maxlength="500" rows="3" placeholder="Say something nice (or not)…"></textarea>
@@ -151,8 +150,12 @@
       <p class="self-destruct" id="self-destruct" hidden><span class="sd-dot" aria-hidden="true"></span>This message will self-destruct in <span id="sd-count">30</span>s</p>
       <button class="btn btn-outline wide" id="retry" type="button" hidden>Try again 🔁</button>
       <div class="bonus" id="bonus">
+        <div class="cal-add" id="cal-add" hidden>
+          <a class="btn btn-outline wide cal-btn" id="gcal-link" href="#" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+          <a class="cal-ics" id="ics-link" href="#" download="elsa-strategy.ics">or download for Apple / Outlook (.ics)</a>
+        </div>
+        <p class="not-done" id="not-done">But! You're not done yet</p>
         <button class="btn btn-go wide" id="go-bonus" type="button">One last thing before you go... 👀</button>
-        <p class="bonus-note">Totally optional. (Not really.)</p>
       </div>
     </article>
   </section>
