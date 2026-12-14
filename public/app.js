@@ -280,8 +280,6 @@ async function lockIn() {
   $("#done-foot").textContent = "";
   $("#retry").hidden = ok;
   $("#bonus").hidden = !ok;
-  $("#cal-add").hidden = !ok;
-  if (ok) setupCalendarLinks();
   $("#done-sub").hidden = !$("#done-sub").textContent;
   show("s-done");
 }
@@ -291,7 +289,8 @@ $("#go-bonus").addEventListener("click", () => show("s-survey"));
 /* ---------- Add to calendar (Google Calendar template + .ics fallback) ---------- */
 const CAL_TITLE = "ELSA Strategy";
 const CAL_TZ = "America/New_York";
-const CAL_GUEST = "ant.trading.nc@gmail.com"; // Tung, from his Gmail account
+const INVITE_GUEST = false; // flip to true at final go-live to add Tung as a guest
+const GUEST_EMAIL = "tung.x.lam@gmail.com";
 function parseTime(t) {
   const m = String(t).match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   let h = Number(m[1]) % 12; if (m[3].toUpperCase() === "PM") h += 12;
@@ -317,7 +316,7 @@ function setupCalendarLinks() {
   const ev = calendarEvent();
   const q = new URLSearchParams({ action: "TEMPLATE", text: CAL_TITLE, dates: ev.start + "/" + ev.end, ctz: CAL_TZ });
   if (ev.location) q.set("location", ev.location);
-  if (CAL_GUEST) q.set("add", CAL_GUEST);
+  if (INVITE_GUEST && GUEST_EMAIL) q.set("add", GUEST_EMAIL);
   $("#gcal-link").href = "https://calendar.google.com/calendar/render?" + q.toString();
   const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
   const lines = [
@@ -358,6 +357,8 @@ async function sendSurvey() {
   $("#done-sub").textContent = ok ? "" : "Tap send again, or just text Tung your answers.";
   $("#done-foot").textContent = ok ? "See you soon!" : "";
   $("#closer").hidden = !ok;
+  $("#cal-add").hidden = !ok;
+  if (ok) setupCalendarLinks();
   $("#bonus").hidden = true;
   $("#retry").hidden = true;
   $("#done-sub").hidden = !$("#done-sub").textContent;
@@ -367,7 +368,7 @@ async function sendSurvey() {
 }
 
 /* ---------- Self-destruct countdown on the final screen ---------- */
-const SD_SECONDS = 30;
+const SD_SECONDS = 60;
 let sdTimer = null;
 function startSelfDestruct() {
   if (sdTimer) return; // already running
