@@ -253,7 +253,7 @@ $("#go-survey").addEventListener("click", () => show("s-desk"));
 /* ---------- Lock in the lunch (after date & time) ---------- */
 function passRows(withSurvey) {
   const r = byId[state.restaurant];
-  const rows = [["Restaurant", r.surprise ? "Surprise!<small>Tung picks the spot</small>" : esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(state.date))], ["Time", esc(state.time)]];
+  const rows = [["Restaurant", r.surprise ? "Surprise!" : esc(r.name) + "<small>" + esc(r.addr) + "</small>"], ["Date", esc(prettyDate(state.date))], ["Time", esc(state.time)]];
   if (withSurvey) {
     rows.push(["The invite", state.invite + " / 5<small>" + esc(INVITE_OPTS[state.invite - 1]) + "</small>"]);
     rows.push(["Desk giggle level", state.desk + " / 5<small>" + esc(DESK_OPTS[state.desk - 1]) + "</small>"]);
@@ -307,6 +307,35 @@ async function sendSurvey() {
   $("#done-sub").hidden = !$("#done-sub").textContent;
   show("s-done");
   if (!ok) { btn.disabled = false; }
+  else startSelfDestruct();
+}
+
+/* ---------- Self-destruct countdown on the final screen ---------- */
+const SD_SECONDS = 30;
+let sdTimer = null;
+function startSelfDestruct() {
+  if (sdTimer) return; // already running
+  const el = $("#self-destruct");
+  el.hidden = false;
+  const end = Date.now() + SD_SECONDS * 1000;
+  let shown = SD_SECONDS;
+  const render = (n) => { $("#sd-count").textContent = n; };
+  render(shown);
+  sdTimer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (left !== shown) { shown = left; render(left); }
+    if (left <= 0) { clearInterval(sdTimer); phaseOut(); }
+  }, 200);
+}
+function phaseOut() {
+  const app = $("#app");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  app.classList.add(reduced ? "phase-fade" : "phase-out");
+  setTimeout(() => {
+    document.body.classList.add("blanked");
+    app.hidden = true;
+    scrollTo(0, 0);
+  }, reduced ? 1600 : 1900);
 }
 $("#go-submit").addEventListener("click", sendSurvey);
 })();

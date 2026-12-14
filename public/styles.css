@@ -245,3 +245,17 @@ body.kgb-mode .bg-emoji{display:none}
 .closer-q{margin:0 0 6px;font-size:15px;color:var(--slate);line-height:1.4}
 .closer-a{margin:0;font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.015em;color:var(--ink)}
 .cue:empty{display:none}
+
+/* ---- self-destruct countdown + phase out ---- */
+.self-destruct{margin:0 16px 22px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:0;color:#9A2A2A;text-align:center;white-space:nowrap}
+.self-destruct[hidden]{display:none}
+.self-destruct #sd-count{display:inline-block;min-width:2ch;font-weight:700;font-variant-numeric:tabular-nums}
+.sd-dot{display:inline-block;vertical-align:1px;margin-right:8px;width:8px;height:8px;border-radius:50%;background:#E33B3B;box-shadow:0 0 0 0 rgba(227,59,59,.45);animation:sd-pulse 1s ease-out infinite}
+@keyframes sd-pulse{0%{box-shadow:0 0 0 0 rgba(227,59,59,.45)}100%{box-shadow:0 0 0 8px rgba(227,59,59,0)}}
+#app.phase-out{animation:phase-out 1.8s cubic-bezier(.4,0,.2,1) forwards!important;pointer-events:none}
+#app.phase-fade{animation:phase-fade 1.5s linear forwards!important;pointer-events:none}
+@keyframes phase-out{0%{opacity:1;filter:blur(0);transform:scale(1)}60%{opacity:.45;filter:blur(3px)}100%{opacity:0;filter:blur(10px);transform:scale(.97)}}
+@keyframes phase-fade{from{opacity:1}to{opacity:0}}
+body.blanked{pointer-events:none}
+body.blanked #app{display:none!important}
+#app.phase-out,#app.phase-fade{opacity:0}
