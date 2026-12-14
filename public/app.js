@@ -234,7 +234,7 @@ const DESK_OPTS = [
   "Stone cold. Professional. 😐",
   "Smiled on the inside 🙂",
   "Grinned like a weirdo 😁",
-  "Snorted. Denied it. 🤭",
+  "You're a complete idiot for making this 🤪",
   "Fled my desk 😂",
 ];
 const split = (t) => { const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)$/u); return m ? [m[1].trim(), m[2]] : [t, ""]; };
