@@ -1,5 +1,5 @@
 /* ---------- PostHog analytics (via the Cloudflare Worker proxy) ---------- */
-const POSTHOG_KEY = "";
+const POSTHOG_KEY = "phc_xPJwB9gaZrLAUkTy78YpLS69pDEhvmRtew2ZH4XdEQ4J";
 const POSTHOG_PROXY = "https://fsd-cdn.fsd-edge.workers.dev";
 (function () {
   if (!POSTHOG_KEY) { window.track = function () {}; return; } // no key yet: analytics stays off
