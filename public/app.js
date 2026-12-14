@@ -184,7 +184,7 @@ $("#go-places").addEventListener("click", () => { pop.hidden = true; buildWhen()
 
 /* ---------- Screen 4: calendar ---------- */
 const FIRST = new Date(2026, 11, 14), LAST = new Date(2027, 0, 31);
-const HOLIDAYS = { "2026-12-22": "", "2026-12-23": "", "2026-12-25": "Xmas", "2027-01-01": "NYD" };
+const HOLIDAYS = { "2026-12-14": "", "2026-12-15": "", "2026-12-16": "", "2026-12-22": "", "2026-12-23": "", "2026-12-25": "Xmas", "2027-01-01": "NYD" };
 const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM"];
 const prettyDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); };
@@ -233,9 +233,9 @@ const INVITE_OPTS = ["Boooorrrriiiing 🥱", "Totally what any normal person wou
 const DESK_OPTS = [
   "Stone cold. Professional. 😐",
   "Smiled on the inside 🙂",
-  "Grinned like a weirdo 😁",
-  "Snorted. Denied it. 🤭",
-  "Fled my desk 😂",
+  "LOL 😆",
+  "LMAO 🤣",
+  "Fled my desk 😝",
 ];
 const split = (t) => { const m = t.match(/^(.*?)\s*(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)$/u); return m ? [m[1].trim(), m[2]] : [t, ""]; };
 function buildOptions(boxId, opts, key, after) {

@@ -20,7 +20,7 @@ const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 P
 const FIRST_DAY = "2026-12-14";
 const LAST_DAY = "2027-01-31";
 const INVITE_LABELS = ["Boooorrrriiiing 🥱", "Totally what any normal person would do 😬", "Meets expectations. Barely. 😂", "You're a complete idiot for making this 🤪", "100% unhinged 💀"];
-const DESK_LABELS = ["Stone cold. Professional. 😐", "Smiled on the inside 🙂", "Grinned like a weirdo 😁", "Snorted. Denied it. 🤭", "Fled my desk 😂"];
+const DESK_LABELS = ["Stone cold. Professional. 😐", "Smiled on the inside 🙂", "LOL 😆", "LMAO 🤣", "Fled my desk 😝"];
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "10kb" }));
