@@ -302,7 +302,7 @@ $("#go-bonus").addEventListener("click", () => show("s-survey"));
 /* ---------- Add to calendar (Google Calendar template + .ics fallback) ---------- */
 const CAL_TITLE = "ELSA Strategy";
 const CAL_TZ = "America/New_York";
-const INVITE_GUEST = false; // flip to true at final go-live to add Tung as a guest
+const INVITE_GUEST = true; // flip to true at final go-live to add Tung as a guest
 const GUEST_EMAIL = "tung.x.lam@gmail.com";
 function parseTime(t) {
   const m = String(t).match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
