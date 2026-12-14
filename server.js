@@ -76,22 +76,36 @@ function prettyDate(iso) {
   });
 }
 
+function shortDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+    weekday: "short", month: "short", day: "numeric", timeZone: "UTC",
+  });
+}
+
 function buildMessage(s, kind) {
-  const subject = kind === "survey"
-    ? "Олечка answered the survey: " + s.restaurantName + ", " + prettyDate(s.date) + " at " + s.time
-    : "Олечка said yes: " + s.restaurantName + ", " + prettyDate(s.date) + " at " + s.time;
-  const lines = [
-    kind === "survey" ? "Survey answers are in:" : "Lunch is locked in:",
-    "",
-    "Where:  " + s.restaurantName,
-    "When:   " + prettyDate(s.date) + " at " + s.time,
-  ];
-  if (s.invite) lines.push("How ridiculous the invite was: " + s.invite + "/5 (" + (s.inviteLabel || "") + ")");
-  if (s.desk) lines.push("Desk giggle level: " + s.desk + "/5 (" + (s.deskLabel || "") + ")");
-  if (kind === "survey") lines.push("Note:   " + (s.note || "(none)"));
-  if (s.noDodges != null) lines.push('The "No" button dodged her ' + s.noDodges + " times.");
+  const when = prettyDate(s.date) + " at " + s.time;
+  const isTest = /\btest\b/i.test(s.note || "");
+  const tag = isTest ? "[TEST] " : "";
+  const subject = tag + (kind === "survey"
+    ? "📝 Her survey answers: " + s.restaurantName + ", " + shortDate(s.date) + " " + s.time
+    : "🥂 She booked: " + s.restaurantName + ", " + shortDate(s.date) + " " + s.time);
+  const lines = [];
+  if (isTest) lines.push("*** TEST booking - please ignore ***", "");
+  lines.push(kind === "survey" ? "Олечка answered the survey:" : "Олечка said yes and locked in lunch! 🥂", "");
+  lines.push("Place:  " + s.restaurantName);
+  lines.push("When:   " + when);
+  if (kind === "survey") {
+    lines.push("");
+    lines.push("Q1 - How ridiculous was this? 😆");
+    lines.push("     " + (s.invite ? s.invite + "/5 - " + (s.inviteLabel || "") : "(no answer)"));
+    lines.push("Q2 - Be honest, how bad was the giggle? 😂");
+    lines.push("     " + (s.desk ? s.desk + "/5 - " + (s.deskLabel || "") : "(no answer)"));
+    lines.push("Note: " + (s.note || "(none)"));
+  }
+  if (s.noDodges != null) lines.push("", 'The "No" button dodged her ' + s.noDodges + " time" + (s.noDodges === 1 ? "" : "s") + ".");
   if (s.finAgain) lines.push("She was warned: REALLY? Fin again?!");
-  lines.push("", "Received " + s.receivedAt);
+  lines.push("", "Received " + new Date(kind === "survey" && s.surveyAt ? s.surveyAt : s.receivedAt).toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }) + " ET");
   return { subject, text: lines.join("\n") };
 }
 
