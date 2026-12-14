@@ -19,8 +19,8 @@ const RESTAURANTS = {
 const TIMES = ["11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM"];
 const FIRST_DAY = "2026-12-14";
 const LAST_DAY = "2027-01-31";
-const INVITE_LABELS = ["Boooorrrriiiing 🥱", "Totally what any normal person would do 😬", "Meets expectations. Barely. 😂", "You're an idiot 🤪", "100% unhinged 💀"];
-const DESK_LABELS = ["Stone cold. Professional. 😐", "Smiled on the inside 🙂", "Grinned like a weirdo 😁", "You're a complete idiot for making this 🤪", "Fled my desk 😂"];
+const INVITE_LABELS = ["Boooorrrriiiing 🥱", "Totally what any normal person would do 😬", "Meets expectations. Barely. 😂", "You're a complete idiot for making this 🤪", "100% unhinged 💀"];
+const DESK_LABELS = ["Stone cold. Professional. 😐", "Smiled on the inside 🙂", "Grinned like a weirdo 😁", "Snorted. Denied it. 🤭", "Fled my desk 😂"];
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "10kb" }));
