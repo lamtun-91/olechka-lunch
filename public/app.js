@@ -318,6 +318,14 @@ function setupCalendarLinks() {
   if (ev.location) q.set("location", ev.location);
   if (INVITE_GUEST && GUEST_EMAIL) q.set("add", GUEST_EMAIL);
   $("#gcal-link").href = "https://calendar.google.com/calendar/render?" + q.toString();
+  $("#gcal-link").onclick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let the browser handle modified clicks
+    let w = null;
+    try { w = window.open($("#gcal-link").href, "_blank"); } catch (_) { w = null; }
+    if (w) { e.preventDefault(); try { w.opener = null; } catch (_) {} }
+    sdPause(); // leaving for Calendar: hold the countdown until she is back (visibilitychange resumes it)
+    setTimeout(() => { if (!document.hidden) sdResume(); }, 1500); // popup blocked / never left: keep counting
+  };
   const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ELSA Strategy//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
@@ -370,20 +378,40 @@ async function sendSurvey() {
 /* ---------- Self-destruct countdown on the final screen ---------- */
 const SD_SECONDS = 60;
 let sdTimer = null;
-function startSelfDestruct() {
-  if (sdTimer) return; // already running
-  const el = $("#self-destruct");
-  el.hidden = false;
-  const end = Date.now() + SD_SECONDS * 1000;
-  let shown = SD_SECONDS;
-  const render = (n) => { $("#sd-count").textContent = n; };
-  render(shown);
-  sdTimer = setInterval(() => {
-    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    if (left !== shown) { shown = left; render(left); }
-    if (left <= 0) { clearInterval(sdTimer); phaseOut(); }
-  }, 200);
+let sdStarted = false;
+let sdRemaining = SD_SECONDS * 1000; // ms of visible time left
+let sdRunStart = 0;                  // when the current visible run began
+let sdShown = SD_SECONDS;
+const sdRender = (n) => { $("#sd-count").textContent = n; };
+function sdTick() {
+  const leftMs = Math.max(0, sdRemaining - (Date.now() - sdRunStart));
+  const left = Math.ceil(leftMs / 1000);
+  if (left !== sdShown) { sdShown = left; sdRender(left); }
+  if (leftMs <= 0) { clearInterval(sdTimer); sdTimer = null; phaseOut(); }
 }
+function sdResume() {
+  if (!sdStarted || sdTimer || sdRemaining <= 0 || document.hidden) return;
+  sdRunStart = Date.now();
+  sdTimer = setInterval(sdTick, 200);
+}
+function sdPause() {
+  if (!sdTimer) return;
+  clearInterval(sdTimer); sdTimer = null;
+  sdRemaining = Math.max(0, sdRemaining - (Date.now() - sdRunStart));
+}
+function startSelfDestruct() {
+  if (sdStarted) return; // already started
+  sdStarted = true;
+  $("#self-destruct").hidden = false;
+  sdRemaining = SD_SECONDS * 1000;
+  sdShown = SD_SECONDS;
+  sdRender(sdShown);
+  sdResume();
+}
+// Safety net: pause the countdown while the page is hidden (e.g. she left for Google Calendar), resume when she returns.
+document.addEventListener("visibilitychange", () => { if (document.hidden) sdPause(); else sdResume(); });
+window.addEventListener("pagehide", sdPause);
+window.addEventListener("pageshow", () => { if (!document.hidden) sdResume(); });
 function phaseOut() {
   const app = $("#app");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
