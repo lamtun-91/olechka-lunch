@@ -48,12 +48,21 @@ function crest(r) {
 /* ---------- state + nav ---------- */
 const state = { restaurant: null, date: null, time: null, invite: null, desk: null, dodges: 0, bookingId: null };
 document.body.classList.add("kgb-mode");
+track("opener_viewed");
+track("screen_view", { screen: "opener" });
 function show(id) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
   const dark = id === "s-kgb" || id === "s-jk";
   document.body.classList.toggle("kgb-mode", dark);
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", dark ? "#4A0810" : "#F6F5F2");
   scrollTo(0, 0);
+  trackScreen(id);
+}
+const SCREEN_NAMES = { "s-kgb": "opener", "s-jk": "jk", "s-invite": "invite", "s-places": "restaurants", "s-when": "date_time", "s-done": "confirmation", "s-survey": "question_1", "s-desk": "question_2" };
+function trackScreen(id) {
+  let name = SCREEN_NAMES[id] || id;
+  if (id === "s-done" && !$("#self-destruct").hidden) name = "final";
+  track("screen_view", { screen: name });
 }
 $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
 
@@ -65,6 +74,7 @@ $("#kgb-open").addEventListener("click", () => {
 
 /* ---------- Screen 0b: "JK, no spying required" ---------- */
 $("#jk-go").addEventListener("click", () => {
+  track("go_on_clicked");
   const k = $("#s-jk"); k.classList.add("leaving");
   setTimeout(() => { k.classList.remove("leaving"); show("s-invite"); layout(); }, 480);
 });
@@ -166,6 +176,7 @@ function choose(id) {
   $$(".tile").forEach((t) => { t.classList.toggle("selected", t.dataset.id === id); $(".cue", t).textContent = t.dataset.id === id ? "Picked ✓" : (byId[t.dataset.id].surprise ? "" : "Menu ›"); });
   $("#bar-places-text").textContent = id === "surprise" ? "Surprise me!!" : byId[id].name + (id === "fin-and-fino" ? " (again 🙄)" : "");
   $("#go-places").disabled = false;
+  track("location_picked", { location_id: id, location: byId[id].name });
 }
 $$(".tile").forEach((t) => {
   if (t.dataset.id === "surprise") { t.addEventListener("click", () => { pop.hidden = true; choose("surprise"); }); return; }
@@ -211,7 +222,7 @@ function buildWhen() {
       b.disabled = !!closed;
       b.innerHTML = d.getDate() + (HOLIDAYS[k] ? "<small>" + HOLIDAYS[k] + "</small>" : "");
       b.setAttribute("aria-label", prettyDate(k) + (closed ? " (unavailable)" : ""));
-      b.addEventListener("click", () => { state.date = k; $$(".day").forEach((x) => x.classList.toggle("sel", x.dataset.date === k)); $("#times-wrap").hidden = false; updateWhen(); $("#times-wrap").scrollIntoView({ behavior: "smooth", block: "center" }); });
+      b.addEventListener("click", () => { track("date_picked", { date: k }); state.date = k; $$(".day").forEach((x) => x.classList.toggle("sel", x.dataset.date === k)); $("#times-wrap").hidden = false; updateWhen(); $("#times-wrap").scrollIntoView({ behavior: "smooth", block: "center" }); });
       grid.appendChild(b);
     }
     wrap.appendChild(grid); cal.appendChild(wrap);
@@ -243,6 +254,7 @@ function buildOptions(boxId, opts, key, after) {
   box.innerHTML = opts.map((t, i) => { const [d, e] = split(t); return '<button type="button" class="opt" role="radio" aria-checked="false" data-v="' + (i + 1) + '"><span class="opt-n">' + (i + 1) + '</span><span class="opt-txt">' + esc(d) + '</span><span class="opt-e" aria-hidden="true">' + e + "</span></button>"; }).join("");
   $$(".opt", box).forEach((b) => b.addEventListener("click", () => {
     state[key] = Number(b.dataset.v);
+    track("question_answered", { question: key === "invite" ? 1 : 2, option: Number(b.dataset.v), label: opts[Number(b.dataset.v) - 1] });
     $$(".opt", box).forEach((x) => { x.classList.toggle("sel", x === b); x.setAttribute("aria-checked", x === b ? "true" : "false"); });
     after();
   }));
@@ -281,6 +293,7 @@ async function lockIn() {
   $("#retry").hidden = ok;
   $("#bonus").hidden = !ok;
   $("#done-sub").hidden = !$("#done-sub").textContent;
+  track("booking_submitted", { ok, location_id: state.restaurant, location: byId[state.restaurant] && byId[state.restaurant].name, date: state.date, time: state.time });
   show("s-done");
 }
 $("#retry").addEventListener("click", lockIn);
@@ -323,6 +336,7 @@ function setupCalendarLinks() {
     let w = null;
     try { w = window.open($("#gcal-link").href, "_blank"); } catch (_) { w = null; }
     if (w) { e.preventDefault(); try { w.opener = null; } catch (_) {} }
+    track("calendar_button_clicked", { location_id: state.restaurant, date: state.date, time: state.time });
     sdPause(); // leaving for Calendar: hold the countdown until she is back (visibilitychange resumes it)
     setTimeout(() => { if (!document.hidden) sdResume(); }, 1500); // popup blocked / never left: keep counting
   };
@@ -346,6 +360,7 @@ function setupCalendarLinks() {
   if (old) URL.revokeObjectURL(old);
   const url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
   $("#ics-link").href = url; $("#ics-link").dataset.url = url;
+  $("#ics-link").onclick = () => { track("ics_clicked", { location_id: state.restaurant, date: state.date, time: state.time }); };
 }
 
 /* ---------- Survey (after confirmation) ---------- */
@@ -407,12 +422,14 @@ function startSelfDestruct() {
   sdShown = SD_SECONDS;
   sdRender(sdShown);
   sdResume();
+  track("screen_view", { screen: "final" }); // the countdown is revealed after show("s-done"), so record the final screen here
 }
 // Safety net: pause the countdown while the page is hidden (e.g. she left for Google Calendar), resume when she returns.
 document.addEventListener("visibilitychange", () => { if (document.hidden) sdPause(); else sdResume(); });
 window.addEventListener("pagehide", sdPause);
 window.addEventListener("pageshow", () => { if (!document.hidden) sdResume(); });
 function phaseOut() {
+  track("countdown_finished");
   const app = $("#app");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   app.classList.add(reduced ? "phase-fade" : "phase-out");
