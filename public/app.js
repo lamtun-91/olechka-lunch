@@ -47,30 +47,20 @@ function crest(r) {
 
 /* ---------- state + nav ---------- */
 const state = { restaurant: null, date: null, time: null, invite: null, desk: null, dodges: 0, bookingId: null };
-document.body.classList.add("kgb-mode");
 track("opener_viewed");
 track("screen_view", { screen: "opener" });
 function show(id) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
-  const dark = id === "s-kgb" || id === "s-jk";
-  document.body.classList.toggle("kgb-mode", dark);
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", dark ? "#4A0810" : "#F6F5F2");
   scrollTo(0, 0);
   trackScreen(id);
 }
-const SCREEN_NAMES = { "s-kgb": "opener", "s-jk": "jk", "s-invite": "invite", "s-places": "restaurants", "s-when": "date_time", "s-done": "confirmation", "s-survey": "question_1", "s-desk": "question_2" };
+const SCREEN_NAMES = { "s-jk": "jk", "s-invite": "invite", "s-places": "restaurants", "s-when": "date_time", "s-done": "confirmation", "s-survey": "question_1", "s-desk": "question_2" };
 function trackScreen(id) {
   let name = SCREEN_NAMES[id] || id;
   if (id === "s-done" && !$("#self-destruct").hidden) name = "final";
   track("screen_view", { screen: name });
 }
 $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(b.dataset.back)));
-
-/* ---------- Screen 0: opener ---------- */
-$("#kgb-open").addEventListener("click", () => {
-  const k = $("#s-kgb"); k.classList.add("leaving");
-  setTimeout(() => { k.classList.remove("leaving"); show("s-jk"); }, 480);
-});
 
 /* ---------- Screen 0b: "JK, no spying required" ---------- */
 $("#jk-go").addEventListener("click", () => {
