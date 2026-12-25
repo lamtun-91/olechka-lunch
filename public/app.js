@@ -23,7 +23,7 @@ const R = [
   { id: "mimosa-grill", name: "Mimosa Grill", cuisine: "Southern American", addr: "327 S Tryon St",
     hours: "Lunch Mon–Fri from 11 AM", days: [1,2,3,4,5], daysNote: "Mimosa Grill serves lunch Monday to Friday.",
     menu: ["Seafood Gumbo","Great American Burger","Grilled Chicken Sandwich","Bang Bang Chicken Bowl","Smoked Salmon Salad Wrap","Lemongrass Salmon"] },
-  { id: "surprise", name: "Surprise me!!", cuisine: "You pick the day, I pick the spot", addr: "Somewhere delicious in Uptown", surprise: true,
+  { id: "surprise", name: "Surprise me!!", cuisine: "I choose the time, you choose the place", addr: "Somewhere delicious in Uptown", surprise: true,
     hours: "Any lunch day works", days: [0,1,2,3,4,5,6], daysNote: "Weekdays work for a surprise.",
     menu: ["Top secret 🤫","Tung's pick, revealed at lunch","Possibly somewhere on this list…","Dress cute, ask no questions"] },
 ];
